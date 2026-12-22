@@ -44,7 +44,7 @@ export const SortHeader: React.FC<SortHeaderProps> = (props) => {
     <button
       aria-label={t('general:sortByLabelDirection', {
         direction: isAscending ? t('general:descending') : t('general:ascending'),
-        label: 'Order',
+        label: t('general:order'),
       })}
       className={[
         baseClass,

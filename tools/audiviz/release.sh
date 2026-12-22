@@ -39,12 +39,19 @@ verify_tarball() {
     echo "$tarball: no dist/ folder" >&2
     return 1
   fi
-  if grep -Eq '"(workspace|catalog):' <<<"$manifest"; then
-    echo "$tarball: package.json still contains workspace: or catalog: ranges" >&2
+  if ! node "$SCRIPT_DIR/verify-manifest.mjs" "$version" <<<"$manifest"; then
+    echo "$tarball: package.json is not publishable" >&2
     return 1
   fi
-  if ! grep -Eq "\"version\": *\"$version\"" <<<"$manifest"; then
-    echo "$tarball: package.json version is not $version" >&2
+}
+
+# The whole tree has to be clean, not only packages/: the release is built from a commit, and
+# restore_versions discards every uncommitted edit to package.json and packages/.
+check_clean_tree() {
+  local changes
+  changes="$(git status --porcelain)" || return 1
+  if [[ -n "$changes" ]]; then
+    echo "$changes" >&2
     return 1
   fi
 }
@@ -88,7 +95,8 @@ main() {
 
   cd "$ROOT_DIR"
 
-  [[ -z "$(git status --porcelain)" ]] || die 'the working tree is dirty, commit or stash first'
+  check_clean_tree ||
+    die 'the working tree is dirty, commit or stash first: this script discards uncommitted edits to package.json and packages/ when it exits'
 
   local base
   base="$(node -p "require('./package.json').version")"
@@ -109,6 +117,7 @@ main() {
   rm -rf "$out_dir"
   mkdir -p "$out_dir"
 
+  echo 'Do not edit package.json or packages/ until this finishes: uncommitted edits there are discarded on exit'
   trap restore_versions EXIT
   pnpm exec tsx tools/audiviz/set-version.ts "$version"
 
