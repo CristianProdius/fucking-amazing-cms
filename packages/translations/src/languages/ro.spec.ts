@@ -80,7 +80,7 @@ describe('Romanian translations', () => {
     ['general:field', 'Câmp'],
     [
       'general:noResults',
-      'Nici un {{label}} găsit. Fie nu există încă niciun {{label}}, fie niciunul nu se potrivește cu filtrele pe care le-ați specificat mai sus.',
+      'Niciun {{label}} găsit. Fie nu există încă niciun {{label}}, fie niciunul nu se potrivește cu filtrele pe care le-ați specificat mai sus.',
     ],
     ['general:of', 'din'],
     ['general:unchecked', 'Nebifat'],
