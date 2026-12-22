@@ -534,8 +534,14 @@ export function HierarchyTable({
               ]
             : undefined
         }
-        description={t('general:noResultsDescription')}
-        title={t('general:noResultsFound')}
+        description={
+          search
+            ? undefined
+            : canShowCreateButton
+              ? t('general:nothingHereYetDescription')
+              : t('general:noResultsDescription')
+        }
+        title={search ? t('hierarchy:noResults', { query: search }) : t('general:nothingHereYet')}
         withMargin
       />
     )

@@ -409,12 +409,16 @@ export const RelationshipTable: React.FC<RelationshipTableComponentProps> = (pro
                         ]
                       : []
                   }
-                  description={i18n.t('general:noResults', {
-                    label: isPolymorphic
-                      ? i18n.t('general:documents')
-                      : getTranslation(collectionConfig?.labels?.plural, i18n),
-                  })}
-                  title={i18n.t('general:noResultsFound')}
+                  description={
+                    canCreate
+                      ? i18n.t('general:nothingHereYetDescription')
+                      : i18n.t('general:noResults', {
+                          label: isPolymorphic
+                            ? i18n.t('general:documents')
+                            : getTranslation(collectionConfig?.labels?.plural, i18n),
+                        })
+                  }
+                  title={i18n.t('general:nothingHereYet')}
                 />
               </Fragment>
             )}
