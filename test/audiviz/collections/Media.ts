@@ -17,6 +17,13 @@ export const Media: CollectionConfig = {
     read: () => true,
   },
   admin: {
+    components: {
+      views: {
+        list: {
+          NoResults: '/components/EmptyMedia.js#EmptyMedia',
+        },
+      },
+    },
     group: adminGroups.media,
     useAsTitle: 'alt',
   },
@@ -27,6 +34,13 @@ export const Media: CollectionConfig = {
       label: { en: 'Alternative text', ro: 'Text alternativ' },
       localized: true,
       required: true,
+    },
+    {
+      name: 'articles',
+      type: 'join',
+      collection: 'news',
+      label: { en: 'Articles with this image', ro: 'Articole cu această imagine' },
+      on: 'image',
     },
   ],
   labels: {

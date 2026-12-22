@@ -155,6 +155,7 @@ export type LexicalNodes_0691B1E3 =
       | 'news'
       | 'contact-messages'
       | 'users'
+      | 'folders'
       | 'payload-kv'
       | 'payload-locked-documents'
       | 'payload-preferences'
@@ -190,13 +191,18 @@ export interface Config {
     documents: Document;
     'contact-messages': ContactMessage;
     users: User;
+    folders: Folder;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
     'payload-migrations': PayloadMigration;
     'payload-llm-instructions': PayloadLlmInstruction;
   };
-  collectionsJoins: {};
+  collectionsJoins: {
+    media: {
+      articles: 'news';
+    };
+  };
   collectionsSelect: {
     pages: PagesSelect<false> | PagesSelect<true>;
     news: NewsSelect<false> | NewsSelect<true>;
@@ -204,6 +210,7 @@ export interface Config {
     documents: DocumentsSelect<false> | DocumentsSelect<true>;
     'contact-messages': ContactMessagesSelect<false> | ContactMessagesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    folders: FoldersSelect<false> | FoldersSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -222,6 +229,7 @@ export interface Config {
   };
   locale: 'ro' | 'ru' | 'en';
   widgets: {
+    drafts: DraftsWidget;
     welcome: WelcomeWidget;
     collections: CollectionsWidget;
     'collection-query': CollectionQueryWidget;
@@ -293,6 +301,11 @@ export interface Hero {
 export interface Media {
   id: number;
   alt: string;
+  articles?: {
+    docs?: (number | News)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -363,6 +376,29 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "news".
+ */
+export interface News {
+  id: number;
+  title: string;
+  description: string;
+  content?: LexicalRichText<LexicalNodes_0691B1E3> | null;
+  image?: (number | null) | Media;
+  tags?: ('eveniment' | 'atelier' | 'familie' | 'senzorial' | 'educatie')[] | null;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "users".
  */
 export interface User {
@@ -415,29 +451,6 @@ export interface RichText {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "news".
- */
-export interface News {
-  id: number;
-  title: string;
-  description: string;
-  content?: LexicalRichText<LexicalNodes_0691B1E3> | null;
-  image?: (number | null) | Media;
-  tags?: ('eveniment' | 'atelier' | 'familie' | 'senzorial' | 'educatie')[] | null;
-  createdBy?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
-  updatedBy?: {
-    relationTo: 'users';
-    value: number | User;
-  } | null;
-  updatedAt: string;
-  createdAt: string;
-  _status?: ('draft' | 'published') | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "documents".
  */
 export interface Document {
@@ -486,6 +499,7 @@ export interface ContactMessage {
   name: string;
   email: string;
   message: string;
+  status: 'new' | 'read' | 'responded' | 'spam';
   createdBy?: {
     relationTo: 'users';
     value: number | User;
@@ -496,6 +510,27 @@ export interface ContactMessage {
   } | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "folders".
+ */
+export interface Folder {
+  id: number;
+  _h_folders?: (number | null) | Folder;
+  name: string;
+  createdBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedBy?: {
+    relationTo: 'users';
+    value: number | User;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _h_slugPath?: string | null;
+  _h_titlePath?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -544,6 +579,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'users';
         value: number | User;
+      } | null)
+    | ({
+        relationTo: 'folders';
+        value: number | Folder;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -665,6 +704,7 @@ export interface NewsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  articles?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -781,6 +821,7 @@ export interface ContactMessagesSelect<T extends boolean = true> {
   name?: T;
   email?: T;
   message?: T;
+  status?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;
@@ -816,6 +857,20 @@ export interface UsersSelect<T extends boolean = true> {
         type?: T;
         metadata?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "folders_select".
+ */
+export interface FoldersSelect<T extends boolean = true> {
+  _h_folders?: T;
+  name?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  _h_slugPath?: T;
+  _h_titlePath?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -919,6 +974,16 @@ export interface SiteShellSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "drafts_widget".
+ */
+export interface DraftsWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "welcome_widget".
  */
 export interface WelcomeWidget {
@@ -944,7 +1009,7 @@ export interface CollectionsWidget {
 export interface CollectionQueryWidget {
   data?: {
     title?: string | null;
-    relatedCollection: 'pages' | 'news' | 'media' | 'documents' | 'contact-messages' | 'users';
+    relatedCollection: 'pages' | 'news' | 'media' | 'documents' | 'contact-messages' | 'users' | 'folders';
     where?:
       | {
           [k: string]: unknown;
@@ -966,7 +1031,8 @@ export interface CollectionQueryWidget {
  */
 export interface ActivityWidget {
   data?: {
-    excludedCollections?: ('pages' | 'news' | 'media' | 'documents' | 'contact-messages' | 'users')[] | null;
+    excludedCollections?:
+      ('pages' | 'news' | 'media' | 'documents' | 'contact-messages' | 'users' | 'folders')[] | null;
   };
   width: 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }

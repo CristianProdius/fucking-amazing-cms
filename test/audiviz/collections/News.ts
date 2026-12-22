@@ -14,6 +14,17 @@ export const News: CollectionConfig = {
   },
   fields: [
     {
+      name: '_status',
+      type: 'select',
+      admin: {
+        components: {
+          Cell: '/components/StatusChipCell.js#StatusChipCell',
+        },
+      },
+      label: { en: 'Status', ro: 'Stare' },
+      options: [],
+    },
+    {
       name: 'title',
       type: 'text',
       label: { en: 'Title', ro: 'Titlu' },

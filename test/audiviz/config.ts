@@ -10,6 +10,7 @@ import { buildConfigWithDefaults } from '../buildConfigWithDefaults.js'
 import { devUser } from '../credentials.js'
 import { ContactMessages } from './collections/ContactMessages.js'
 import { Documents } from './collections/Documents.js'
+import { Folders } from './collections/Folders.js'
 import { Media, mediaSlug } from './collections/Media.js'
 import { News } from './collections/News.js'
 import { Pages } from './collections/Pages.js'
@@ -31,13 +32,17 @@ export default buildConfigWithDefaults({
         password: devUser.password,
         prefillOnly: true,
       },
+      dashboard: {
+        defaultLayout: [{ widgetSlug: 'drafts', width: 'medium' }],
+        widgets: [{ slug: 'drafts', Component: '/components/DraftsWidget.js#DraftsWidget' }],
+      },
       importMap: {
         baseDir: path.resolve(dirname),
       },
       user: usersSlug,
     },
     // The nav shows groups in the order they first appear here.
-    collections: [Pages, News, Media, Documents, ContactMessages, Users],
+    collections: [Pages, News, Media, Documents, ContactMessages, Users, Folders],
     editor: lexicalEditor({}),
     globals: [SiteShell],
     i18n: {
