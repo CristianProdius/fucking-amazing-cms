@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test'
 
 import { expect, test } from '@playwright/test'
 
-import { openLocaleSelector } from '../__helpers/e2e/helpers.js'
+import { changeLocale, openLocaleSelector } from '../__helpers/e2e/helpers.js'
 import { AdminUrlUtil } from '../__helpers/shared/adminUrlUtil.js'
 import { TEST_TIMEOUT_LONG } from '../playwright.config.js'
 import { pagesSlug } from './collections/Pages.js'
@@ -51,9 +51,19 @@ test.describe('Language states', () => {
     await title.fill('Despre noi, pe scurt')
     await expect(romanian).toHaveText('RO: Changed')
     await title.fill('')
-    await expect(romanian).toHaveText('RO: Incomplete 0/1')
+    await expect(romanian).toHaveText('RO: Missing')
     await title.fill('Despre noi')
     await expect(romanian).toHaveText('RO: Changed')
+  })
+
+  test('should keep an untranslated language missing after switching to it', async () => {
+    await page.goto(editURL)
+    await changeLocale(page, 'ru')
+
+    await expect(page.locator('#field-title')).toHaveValue('')
+    await expect(page.locator('.audiviz-locale-chips li').nth(1)).toHaveText('RU: Missing')
+
+    await changeLocale(page, 'ro')
   })
 
   test('should render the language chips on the list view without an open document', async () => {

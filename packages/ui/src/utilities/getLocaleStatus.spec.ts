@@ -62,6 +62,19 @@ describe('getLocaleStatus', () => {
     expect(getLocaleStatus({ data: undefined, fields, locale: 'ro' })?.state).toBe('missing')
   })
 
+  it('should not count the publish state as content', () => {
+    expect(
+      getLocaleStatus({
+        data: { _status: 'draft', title: '' },
+        fields: [
+          { name: 'title', type: 'text', localized: true, required: true },
+          { name: '_status', type: 'select', localized: true, options: ['draft', 'published'] },
+        ],
+        publishState: 'draft',
+      })?.state,
+    ).toBe('missing')
+  })
+
   it('should read the values directly when the data holds one locale', () => {
     expect(
       getLocaleStatus({

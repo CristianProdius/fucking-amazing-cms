@@ -56,6 +56,11 @@ const getLocalizedFields = ({
       return 'fields' in field ? getLocalizedFields({ data, fields: field.fields, locale }) : []
     }
 
+    // Payload adds this field and fills it in for every locale, so it says nothing about content.
+    if (field.name === '_status') {
+      return []
+    }
+
     const value: unknown = data?.[field.name]
 
     if ('localized' in field && field.localized) {
