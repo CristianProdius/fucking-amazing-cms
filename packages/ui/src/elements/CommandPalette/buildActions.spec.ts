@@ -107,6 +107,34 @@ describe('buildActions', () => {
     )
     expect(groups).toHaveLength(0)
   })
+
+  it('groups entities by admin.group, in nav order, after the ones without a group', () => {
+    const makeGrouped = (slug: string, group: string) => ({
+      ...makeCollection(slug),
+      admin: { group },
+    })
+    const groups = buildActions({
+      adminRoute: '/admin',
+      collections: [
+        makeGrouped('pages', 'Website'),
+        makeGrouped('news', 'Blog'),
+        makeCollection('posts'),
+      ],
+      globals: [{ ...makeGlobal('site-shell'), admin: { group: 'Website' } }],
+      i18n,
+      permissions: {
+        collections: { news: { read: true }, pages: { read: true }, posts: { read: true } },
+        globals: { 'site-shell': { read: true } },
+      } as unknown as SanitizedPermissions,
+      visibleEntities: { collections: ['news', 'pages', 'posts'], globals: ['site-shell'] },
+    })
+
+    expect(groups.map(({ actions, label }) => [label, actions.map(({ id }) => id)])).toEqual([
+      ['general:collections', ['collection-posts']],
+      ['Website', ['collection-pages', 'global-site-shell']],
+      ['Blog', ['collection-news']],
+    ])
+  })
 })
 
 describe('filterActions', () => {
