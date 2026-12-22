@@ -18,7 +18,7 @@ They should be able to answer three questions without help: what needs my attent
 
 ## Romanian wording
 
-- Address the editor formally, with the „dumneavoastră” verb forms: „Publicați”, „Salvați”, „Încărcați”. Payload's own button „Publicați în Română” already does this. Strings in the informal form need changing, including some in our own planned overrides, such as „Salvează ciorna”, which becomes „Salvați ciorna”.
+- Address the editor formally, with the „dumneavoastră” verb forms: „Publicați”, „Salvați”, „Încărcați”. Payload's own button „Publicați în română” already does this. Strings in the informal form need changing, including some in our own planned overrides, such as „Salvează ciorna”, which becomes „Salvați ciorna”.
 - A draft is always „Ciornă”. Stock Payload says „Proiect”, which here means a project, so the AudiViz CMS overrides those strings (plan 02, `romanianOverrides`). The artifact never shows „Salvați proiectul”.
 - Published content with newer edits is always „Modificat”. Stock Payload says „Schimbat” in the editor (`version:changed`) and „Proiect (are versiune publicată)” in the list (`version:draftHasPublishedVersion`). Set both to „Modificat” in the same overrides, or use our own status cell in the list.
 
@@ -62,7 +62,7 @@ Title, publish status, language chips, then the autosave state and Publish.
 
 News, pages, and the header and footer save themselves one second after a change, so Payload hides the Save draft button there. Show „Se salvează…” while saving and „Salvat” afterwards. Stock Payload shows only the first, as „Salvare...”; „Salvat” needs our own component. If the team prefers a button, `showSaveDraftButton: true` in the autosave settings brings it back, as „Salvați ciorna”.
 
-The Publish button names the language it publishes, for example „Publicați în Română”, because Payload 4 publishes the active language by default.
+The Publish button names the language it publishes, for example „Publicați în română”, because Payload 4 publishes the active language by default.
 
 ### Language chips
 
