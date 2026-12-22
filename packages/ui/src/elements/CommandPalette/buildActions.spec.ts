@@ -107,6 +107,34 @@ describe('buildActions', () => {
     )
     expect(groups).toHaveLength(0)
   })
+
+  it('groups entities by admin.group, in nav order, after the ones without a group', () => {
+    const makeGrouped = (slug: string, group: string) => ({
+      ...makeCollection(slug),
+      admin: { group },
+    })
+    const groups = buildActions({
+      adminRoute: '/admin',
+      collections: [
+        makeGrouped('pages', 'Website'),
+        makeGrouped('news', 'Blog'),
+        makeCollection('posts'),
+      ],
+      globals: [{ ...makeGlobal('site-shell'), admin: { group: 'Website' } }],
+      i18n,
+      permissions: {
+        collections: { news: { read: true }, pages: { read: true }, posts: { read: true } },
+        globals: { 'site-shell': { read: true } },
+      } as unknown as SanitizedPermissions,
+      visibleEntities: { collections: ['news', 'pages', 'posts'], globals: ['site-shell'] },
+    })
+
+    expect(groups.map(({ actions, label }) => [label, actions.map(({ id }) => id)])).toEqual([
+      ['general:collections', ['collection-posts']],
+      ['Website', ['collection-pages', 'global-site-shell']],
+      ['Blog', ['collection-news']],
+    ])
+  })
 })
 
 describe('filterActions', () => {
@@ -125,5 +153,30 @@ describe('filterActions', () => {
     const filtered = filterActions(groups, 'pa')
     expect(filtered).toHaveLength(1)
     expect(filtered[0].actions.map((a) => a.id)).toEqual(['collection-pages'])
+  })
+
+  it('orders groups by their best match, keeping nav order for ties and an empty query', () => {
+    const makeGroup = (label: string, actionLabels: string[]) => ({
+      actions: actionLabels.map((actionLabel) => ({
+        id: `collection-${actionLabel}`,
+        type: 'collection' as const,
+        href: `/admin/collections/${actionLabel}`,
+        label: actionLabel,
+      })),
+      label,
+    })
+    const groups = [
+      makeGroup('Weak', ['Uploads Twos']),
+      makeGroup('Best', ['Blog Posts', 'Posts']),
+      makeGroup('Tied', ['Posts']),
+    ]
+
+    expect(filterActions(groups, 'posts').map(({ label }) => label)).toEqual([
+      'Best',
+      'Tied',
+      'Weak',
+    ])
+    expect(filterActions(groups, 'posts')[0].actions[0].label).toBe('Posts')
+    expect(filterActions(groups, '').map(({ label }) => label)).toEqual(['Weak', 'Best', 'Tied'])
   })
 })

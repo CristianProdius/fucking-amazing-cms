@@ -24,10 +24,10 @@ type BuildActionsArgs = {
 
 /**
  * Derives the grouped command-palette action list from the client config and the
- * current user's permissions. Respects entity visibility (parity with the nav) —
+ * current user's permissions. Respects entity visibility (parity with the nav):
  * entities hidden via `admin.hidden` are excluded when `visibleEntities` is provided.
- * Phase 1 produces navigate + create actions for collections and navigate actions for
- * globals; custom action providers will be merged here in a later phase.
+ * Entities are grouped by `admin.group`, in the order the nav shows them. Entities without a
+ * group come first, under "Collections" and "Globals".
  */
 export function buildActions({
   adminRoute,
@@ -37,54 +37,84 @@ export function buildActions({
   permissions,
   visibleEntities,
 }: BuildActionsArgs): CommandPaletteGroup[] {
-  const collectionActions: CommandPaletteAction[] = collections
-    .filter(
-      (entity) =>
-        isNavEntityVisible({
-          adminGroup: entity.admin.group,
-          entityPermissions: permissions?.collections?.[entity.slug],
-        }) &&
-        (!visibleEntities?.collections || visibleEntities.collections.includes(entity.slug)),
-    )
-    .map((entity) => {
-      const canCreate = Boolean(permissions?.collections?.[entity.slug]?.create)
+  const ungroupedCollections: CommandPaletteGroup = {
+    actions: [],
+    label: i18n.t('general:collections'),
+  }
+  const ungroupedGlobals: CommandPaletteGroup = { actions: [], label: i18n.t('general:globals') }
+  const groups: CommandPaletteGroup[] = [ungroupedCollections, ungroupedGlobals]
 
-      return {
+  const addAction = ({
+    action,
+    adminGroup,
+    fallback,
+  }: {
+    action: CommandPaletteAction
+    adminGroup: ClientCollectionConfig['admin']['group']
+    fallback: CommandPaletteGroup
+  }) => {
+    if (!adminGroup) {
+      fallback.actions.push(action)
+      return
+    }
+
+    const label = getTranslation(adminGroup, i18n)
+    const existing = groups.find((group) => group.label === label)
+
+    if (existing) {
+      existing.actions.push(action)
+    } else {
+      groups.push({ actions: [action], label })
+    }
+  }
+
+  for (const entity of collections) {
+    const entityPermissions = permissions?.collections?.[entity.slug]
+
+    if (
+      !isNavEntityVisible({ adminGroup: entity.admin.group, entityPermissions }) ||
+      (visibleEntities?.collections && !visibleEntities.collections.includes(entity.slug))
+    ) {
+      continue
+    }
+
+    addAction({
+      action: {
         id: `collection-${entity.slug}`,
-        type: 'collection' as const,
-        createHref: canCreate
+        type: 'collection',
+        createHref: entityPermissions?.create
           ? formatAdminURL({ adminRoute, path: `/collections/${entity.slug}/create` })
           : undefined,
         href: formatAdminURL({ adminRoute, path: `/collections/${entity.slug}` }),
         label: getTranslation(entity.labels.plural, i18n),
-      }
+      },
+      adminGroup: entity.admin.group,
+      fallback: ungroupedCollections,
     })
-
-  const globalActions: CommandPaletteAction[] = globals
-    .filter(
-      (entity) =>
-        isNavEntityVisible({
-          adminGroup: entity.admin.group,
-          entityPermissions: permissions?.globals?.[entity.slug],
-        }) &&
-        (!visibleEntities?.globals || visibleEntities.globals.includes(entity.slug)),
-    )
-    .map((entity) => ({
-      id: `global-${entity.slug}`,
-      type: 'global' as const,
-      href: formatAdminURL({ adminRoute, path: `/globals/${entity.slug}` }),
-      label: getTranslation(entity.label, i18n),
-    }))
-
-  const groups: CommandPaletteGroup[] = []
-
-  if (collectionActions.length > 0) {
-    groups.push({ actions: collectionActions, label: i18n.t('general:collections') })
   }
 
-  if (globalActions.length > 0) {
-    groups.push({ actions: globalActions, label: i18n.t('general:globals') })
+  for (const entity of globals) {
+    if (
+      !isNavEntityVisible({
+        adminGroup: entity.admin.group,
+        entityPermissions: permissions?.globals?.[entity.slug],
+      }) ||
+      (visibleEntities?.globals && !visibleEntities.globals.includes(entity.slug))
+    ) {
+      continue
+    }
+
+    addAction({
+      action: {
+        id: `global-${entity.slug}`,
+        type: 'global',
+        href: formatAdminURL({ adminRoute, path: `/globals/${entity.slug}` }),
+        label: getTranslation(entity.label, i18n),
+      },
+      adminGroup: entity.admin.group,
+      fallback: ungroupedGlobals,
+    })
   }
 
-  return groups
+  return groups.filter((group) => group.actions.length > 0)
 }
