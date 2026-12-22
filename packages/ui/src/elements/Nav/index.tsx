@@ -25,6 +25,7 @@ import './index.css'
 
 const baseClass = 'nav'
 
+import { getNavBadgeCounts } from './getNavBadgeCounts.js'
 import { getNavPrefs } from './getNavPrefs.js'
 
 export type NavProps = {
@@ -91,7 +92,18 @@ export const DefaultNav: React.FC<NavProps> = async (props) => {
     i18n,
   )
 
-  const navPreferences = await getNavPrefs(req)
+  const visibleCollections = groups
+    .flatMap(({ entities }) => entities)
+    .filter(({ type }) => type === EntityType.collection)
+    .map(({ slug }) => slug)
+
+  const [navPreferences, badgeCounts] = await Promise.all([
+    getNavPrefs(req),
+    getNavBadgeCounts({
+      collections: collections.filter(({ slug }) => visibleCollections.includes(slug)),
+      req,
+    }),
+  ])
 
   const RenderedSettingsMenu =
     settingsMenu && Array.isArray(settingsMenu)
@@ -201,7 +213,11 @@ export const DefaultNav: React.FC<NavProps> = async (props) => {
           Content: (
             <>
               {RenderedBeforeNavLinks}
-              <DefaultNavClient groups={groups} navPreferences={navPreferences} />
+              <DefaultNavClient
+                badgeCounts={badgeCounts}
+                groups={groups}
+                navPreferences={navPreferences}
+              />
               {RenderedAfterNavLinks}
             </>
           ),

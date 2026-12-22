@@ -125,6 +125,35 @@
     }
   }
 
+  .nav__link-icon {
+    display: inline-flex;
+    flex-shrink: 0;
+    margin-inline-end: var(--spacer-2);
+    color: var(--color-icon-secondary);
+  }
+
+  .nav__link-icon svg {
+    width: var(--spacer-3);
+    height: var(--spacer-3);
+  }
+
+  .nav__link--selected .nav__link-icon {
+    color: var(--color-icon-selected);
+  }
+
+  .nav__link-badge {
+    flex-shrink: 0;
+    min-width: var(--spacer-3);
+    margin-inline-start: auto;
+    padding-inline: var(--spacer-1);
+    border-radius: var(--radius-full);
+    background: var(--color-bg-brand);
+    color: var(--color-text-onbrand);
+    font-size: var(--text-body-medium-font-size);
+    line-height: var(--text-body-medium-line-height);
+    text-align: center;
+  }
+
   .nav__link--selected {
     font-weight: 600;
 

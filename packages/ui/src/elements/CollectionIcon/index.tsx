@@ -40,6 +40,7 @@ type Props = {
     | 'grid-card'
     | 'hierarchy-field'
     | 'move-drawer'
+    | 'nav-link'
     | 'sidebar-tab'
     | 'sidebar-tree'
     | 'table-cell'

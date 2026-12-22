@@ -8,9 +8,11 @@ import React, { Fragment } from 'react'
 
 import type { groupNavItems } from '../../utilities/groupNavItems.js'
 
+import { DocumentIcon } from '../../icons/Document/index.js'
 import { useConfig } from '../../providers/Config/index.js'
 import { usePathname } from '../../providers/RouterAdapter/index.js'
 import { useTranslation } from '../../providers/Translation/index.js'
+import { CollectionIcon } from '../CollectionIcon/index.js'
 import { Link } from '../Link/index.js'
 import { NavGroup } from '../NavGroup/index.js'
 
@@ -20,9 +22,11 @@ const baseClass = 'nav'
  * @internal
  */
 export const DefaultNavClient: React.FC<{
+  /** Number to show beside a collection link, keyed by collection slug. Zero shows nothing. */
+  badgeCounts?: Record<string, number>
   groups: ReturnType<typeof groupNavItems>
   navPreferences: NavPreferences
-}> = ({ groups, navPreferences }) => {
+}> = ({ badgeCounts, groups, navPreferences }) => {
   const pathname = usePathname()
 
   const {
@@ -31,7 +35,7 @@ export const DefaultNavClient: React.FC<{
     },
   } = useConfig()
 
-  const { i18n } = useTranslation()
+  const { i18n, t } = useTranslation()
 
   return (
     <Fragment>
@@ -57,9 +61,7 @@ export const DefaultNavClient: React.FC<{
 
               const linkClass = `${baseClass}__link${isActive ? ` ${baseClass}__link--selected` : ''}`
 
-              const Label = (
-                <span className={`${baseClass}__link-label`}>{getTranslation(label, i18n)}</span>
-              )
+              const badgeCount = type === EntityType.collection ? (badgeCounts?.[slug] ?? 0) : 0
 
               return (
                 <div className={`${baseClass}__link-wrapper`} key={i}>
@@ -70,7 +72,28 @@ export const DefaultNavClient: React.FC<{
                     id={id}
                     prefetch={false}
                   >
-                    {Label}
+                    <span aria-hidden="true" className={`${baseClass}__link-icon`}>
+                      {type === EntityType.collection ? (
+                        <CollectionIcon
+                          collectionSlug={slug}
+                          placement="nav-link"
+                          sizeVariant="small"
+                        />
+                      ) : (
+                        <DocumentIcon size={16} />
+                      )}
+                    </span>
+                    <span className={`${baseClass}__link-label`}>
+                      {getTranslation(label, i18n)}
+                    </span>
+                    {badgeCount > 0 && (
+                      <span className={`${baseClass}__link-badge`}>
+                        <span aria-hidden="true">{badgeCount}</span>
+                        <span className="sr-only">
+                          {t('general:newItemsCount', { count: badgeCount })}
+                        </span>
+                      </span>
+                    )}
                   </Link>
                 </div>
               )
