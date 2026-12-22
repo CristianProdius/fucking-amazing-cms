@@ -1,14 +1,8 @@
 @layer payload-default {
-  .collection-edit:has(.live-preview-window--is-expanded) {
-    .document-fields {
-      display: none;
-    }
-  }
-
   .live-preview-window {
     background-color: var(--color-bg);
     display: none;
-    width: 60%;
+    width: 100%;
     flex-shrink: 0;
     flex-grow: 0;
     position: sticky;
@@ -48,16 +42,26 @@
     padding: var(--spacer-3);
   }
 
-  /* stylelint-disable-next-line plugin/no-max-width-media-query -- TODO: pre-existing; migrate to a mobile-first min-width query */
-  @media (max-width: 1024px) {
-    .collection-edit:has(.live-preview-window--is-live-previewing) {
-      .document-fields {
-        display: none;
-      }
+  .collection-edit:has(.live-preview-window--is-live-previewing) .document-fields {
+    display: none;
+  }
+
+  @media (min-width: 1024px) {
+    .live-preview-window:not(.live-preview-window--is-expanded) {
+      width: var(--live-preview-width, 50%);
     }
 
-    .live-preview-window {
-      width: 100%;
+    /* Without this, long fields push the preview off the screen when the nav is open. */
+    .collection-edit:has(.live-preview-window--is-live-previewing) .collection-edit__main {
+      min-width: 0;
+    }
+
+    .collection-edit:has(.live-preview-window--is-live-previewing):not(
+        :has(.live-preview-window--is-expanded)
+      )
+      .document-fields {
+      /* The preview always stacks the sidebar under the fields (forceSidebarWrap). */
+      display: block;
     }
   }
 }
