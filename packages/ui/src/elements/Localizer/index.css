@@ -11,6 +11,12 @@
     align-items: center;
   }
 
+  .localizer__locale-state {
+    margin-inline-start: auto;
+    padding-inline-start: var(--spacer-3);
+    color: var(--color-text-secondary);
+  }
+
   .localizer .btn__content {
     gap: 0;
   }

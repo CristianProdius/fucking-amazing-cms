@@ -23,6 +23,7 @@ import { DocumentEventsProvider } from '../../providers/DocumentEvents/index.js'
 import { EmbedProvider } from '../../providers/Embed/index.js'
 import { HierarchyProvider } from '../../providers/Hierarchy/index.js'
 import { LocaleProvider } from '../../providers/Locale/index.js'
+import { LocaleStatusesProvider } from '../../providers/LocaleStatuses/index.js'
 import { ModalContainer, ModalProvider } from '../../providers/Modal/index.js'
 import { PreferencesProvider } from '../../providers/Preferences/index.js'
 import { RouteCache } from '../../providers/RouteCache/index.js'
@@ -109,26 +110,28 @@ export const RootProviders: React.FC<RootProviderProps> = ({
                                       >
                                         <EmbedProvider embed={embed}>
                                           <LocaleProvider locale={locale}>
-                                            <StepNavProvider>
-                                              <LoadingOverlayProvider>
-                                                <DocumentEventsProvider>
-                                                  <NavProvider initialIsOpen={isNavOpen}>
-                                                    <UploadSessionsProvider>
-                                                      <UploadHandlersProvider>
-                                                        <DndContext
-                                                          collisionDetection={pointerWithin}
-                                                          // Provide stable ID to fix hydration issues: https://github.com/clauderic/dnd-kit/issues/926
-                                                          id={dndContextID}
-                                                        >
-                                                          <ProgressBar />
-                                                          {children}
-                                                        </DndContext>
-                                                      </UploadHandlersProvider>
-                                                    </UploadSessionsProvider>
-                                                  </NavProvider>
-                                                </DocumentEventsProvider>
-                                              </LoadingOverlayProvider>
-                                            </StepNavProvider>
+                                            <LocaleStatusesProvider>
+                                              <StepNavProvider>
+                                                <LoadingOverlayProvider>
+                                                  <DocumentEventsProvider>
+                                                    <NavProvider initialIsOpen={isNavOpen}>
+                                                      <UploadSessionsProvider>
+                                                        <UploadHandlersProvider>
+                                                          <DndContext
+                                                            collisionDetection={pointerWithin}
+                                                            // Provide stable ID to fix hydration issues: https://github.com/clauderic/dnd-kit/issues/926
+                                                            id={dndContextID}
+                                                          >
+                                                            <ProgressBar />
+                                                            {children}
+                                                          </DndContext>
+                                                        </UploadHandlersProvider>
+                                                      </UploadSessionsProvider>
+                                                    </NavProvider>
+                                                  </DocumentEventsProvider>
+                                                </LoadingOverlayProvider>
+                                              </StepNavProvider>
+                                            </LocaleStatusesProvider>
                                           </LocaleProvider>
                                         </EmbedProvider>
                                       </RootThemeProvider>

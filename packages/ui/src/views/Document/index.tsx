@@ -21,6 +21,7 @@ import {
   DocumentInfoProvider,
   EditDepthProvider,
   HydrateAuthProvider,
+  HydrateLocaleStatuses,
   LivePreviewProvider,
 } from '../../exports/client/index.js'
 /* eslint-enable payload/no-imports-from-exports-dir */
@@ -31,6 +32,7 @@ import { getDocumentPermissions } from '../../utilities/getDocumentPermissions.j
 import { getFrontendURL } from '../../utilities/getFrontendURL.js'
 import { getHasScheduledPublish } from '../../utilities/getHasScheduledPublish.js'
 import { getIsLocked } from '../../utilities/getIsLocked.js'
+import { getLocaleStatuses } from '../../utilities/getLocaleStatuses.js'
 import { getVersions } from '../../utilities/getVersions.js'
 import { handleLivePreview } from '../../utilities/handleLivePreview.js'
 import { handlePreview } from '../../utilities/handlePreview.js'
@@ -225,6 +227,7 @@ export const renderDocument = async ({
     { hasPublishedDoc, mostRecentVersionIsAutosaved, unpublishedVersionCount, versionCount },
     { state: formState },
     hasScheduledPublish,
+    localeStatuses,
   ] = await Promise.all([
     getVersions({
       id: idFromArgs,
@@ -260,6 +263,10 @@ export const renderDocument = async ({
       hasPublishPermission,
       payload,
     }),
+    // A drawer must not replace the statuses of the page below it.
+    drawerSlug || !isEditing
+      ? null
+      : getLocaleStatuses({ id: idFromArgs, collectionConfig, globalConfig, req }),
   ])
 
   await recentlyViewedPromise
@@ -487,6 +494,7 @@ export const renderDocument = async ({
             />
           )}
           <HydrateAuthProvider permissions={permissions} />
+          {!drawerSlug && <HydrateLocaleStatuses statuses={localeStatuses} />}
           <EditDepthProvider>
             {RenderServerComponent({
               clientProps,
