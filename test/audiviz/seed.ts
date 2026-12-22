@@ -83,6 +83,7 @@ export const seed = async (payload: Payload): Promise<void> => {
     collection: contactMessagesSlug,
     data: {
       name: 'Persoană de test',
+      status: 'new',
       email: 'contact@example.com',
       message: 'Bună ziua, aș dori mai multe informații.',
     },
