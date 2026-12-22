@@ -141,7 +141,7 @@ export const i18n: Partial<GenericLanguages> = {
   },
   ro: {
     alignCenterLabel: 'Aliniați Centrul',
-    alignJustifyLabel: 'Aliniaza Justifica',
+    alignJustifyLabel: 'Aliniați stânga-dreapta',
     alignLeftLabel: 'Aliniați la stânga',
     alignRightLabel: 'Aliniați la dreapta',
   },

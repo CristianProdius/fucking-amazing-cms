@@ -65,6 +65,50 @@ describe('Romanian translations', () => {
     expect(ro[key]).toBe(expected)
   })
 
+  it.each([
+    ['authentication:lockUntil', 'Blocat până la'],
+    ['authentication:resetPasswordExpiration', 'Expirarea resetării parolei'],
+    ['authentication:resetPasswordToken', 'Token de resetare a parolei'],
+    ['dashboard:discardConfirmLabel', 'Renunțați'],
+    [
+      'dashboard:discardMessage',
+      'Aveți modificări nesalvate la aspectul tabloului de bord. Sigur doriți să renunțați la ele?',
+    ],
+    ['dashboard:discardTitle', 'Renunțați la modificări?'],
+    ['dashboard:widgetSortFieldLabel', 'Câmp de sortare'],
+    ['general:checked', 'Bifat'],
+    ['general:field', 'Câmp'],
+    [
+      'general:noResults',
+      'Nici un {{label}} găsit. Fie nu există încă niciun {{label}}, fie niciunul nu se potrivește cu filtrele pe care le-ați specificat mai sus.',
+    ],
+    ['general:of', 'din'],
+    ['general:unchecked', 'Nebifat'],
+    ['upload:crop', 'Decupare'],
+    ['validation:requiresAtLeast', 'Acest câmp necesită cel puțin {{count}} {{label}}.'],
+    ['validation:requiresNoMoreThan', 'Acest câmp acceptă cel mult {{count}} {{label}}.'],
+    ['version:changedFieldsCount_one', '{{count}} câmp modificat'],
+    ['version:changedFieldsCount_other', '{{count}} câmpuri modificate'],
+    ['version:compareVersions', 'Comparați versiunile'],
+    ['version:modifiedOnly', 'Doar cele modificate'],
+  ])('should translate the English meaning in %s', (key, expected) => {
+    expect(ro[key]).toBe(expected)
+  })
+
+  it.each([
+    ['general:lock', 'Blocați'],
+    ['general:reindex', 'Reindexați'],
+    ['general:replaceRow', 'Înlocuiți rândul'],
+    ['general:reset', 'Resetați'],
+    ['general:restore', 'Restaurați'],
+    ['general:unlock', 'Deblocați'],
+    ['upload:download', 'Descărcați'],
+    ['version:schedulePublish', 'Programați publicarea'],
+    ['version:unpublish', 'Anulați publicarea'],
+  ])('should use a verb for the action in %s', (key, expected) => {
+    expect(ro[key]).toBe(expected)
+  })
+
   it('should not have a value over 200 characters unless the English value is also long', () => {
     // Romanian runs longer than English, so a long value may be up to 1.5 times the English length.
     const tooLong = Object.keys(ro).filter((key) => {
