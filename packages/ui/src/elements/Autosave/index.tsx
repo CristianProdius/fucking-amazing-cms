@@ -64,6 +64,7 @@ export const Autosave: React.FC<Props> = ({ id, collection, global: globalDoc })
   const validateOnDraft = hasDraftValidationEnabled(docConfig)
 
   const [_saving, setSaving] = useState(false)
+  const [hasSaved, setHasSaved] = useState(false)
 
   const saving = useDeferredValue(_saving)
 
@@ -148,6 +149,7 @@ export const Autosave: React.FC<Props> = ({ id, collection, global: globalDoc })
     const autosaveSequence = ++autosaveSequenceRef.current
     outstandingSubmitCountRef.current += 1
     setSaving(true)
+    setHasSaved(false)
 
     try {
       const result = await submit<any, OnSaveContext>({
@@ -171,6 +173,8 @@ export const Autosave: React.FC<Props> = ({ id, collection, global: globalDoc })
         skipValidation: !validateOnDraft,
         submissionType: 'autosave',
       })
+
+      setHasSaved(Boolean(result && result.res?.ok))
 
       if (result && result.res?.ok && !mostRecentVersionIsAutosaved) {
         setMostRecentVersionIsAutosaved(true)
@@ -262,6 +266,9 @@ export const Autosave: React.FC<Props> = ({ id, collection, global: globalDoc })
     <React.Fragment>
       {validateOnDraft && !isValid && <LeaveWithoutSaving />}
       {saving && <div className={baseClass}>{t('general:saving')}</div>}
+      <div className={`${baseClass}-saved`} role="status">
+        {!saving && hasSaved && !modified ? t('general:saved') : null}
+      </div>
     </React.Fragment>
   )
 }

@@ -1,6 +1,12 @@
 @layer payload-default {
-  .autosave {
+  .autosave,
+  .autosave-saved {
     color: var(--color-text-secondary);
     white-space: nowrap;
+  }
+
+  /* Stays in the page while empty, so screen readers announce the text when it appears. */
+  .autosave-saved:empty {
+    position: absolute;
   }
 }
