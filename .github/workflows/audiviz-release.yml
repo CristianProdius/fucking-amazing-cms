@@ -1,0 +1,67 @@
+name: audiviz-release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version to release, e.g. 4.0.0-beta.15.audiviz.1'
+        type: string
+        required: true
+      dry_run:
+        description: 'Dry run: build, pack and verify only (no tag, no GitHub release)'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+env:
+  DO_NOT_TRACK: 1 # Disable Turbopack telemetry
+  NEXT_TELEMETRY_DISABLED: 1 # Disable Next telemetry
+
+concurrency:
+  group: audiviz-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: audiviz-release
+    if: github.repository == 'CristianProdius/fucking-amazing-cms'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Test the release tools
+        run: |
+          bash tools/audiviz/release.test.sh
+          node --test tools/audiviz/overrides.test.mjs
+      - name: Release
+        run: tools/audiviz/release.sh ${DRY_RUN_FLAG:+"$DRY_RUN_FLAG"} "$VERSION"
+        env:
+          VERSION: ${{ inputs.version }}
+          DRY_RUN_FLAG: ${{ inputs.dry_run && '--dry-run' || '' }}
+          GH_TOKEN: ${{ github.token }}
+          NODE_OPTIONS: --max-old-space-size=4096
+      - name: Print the AudiViz overrides
+        if: ${{ !inputs.dry_run }}
+        run: |
+          {
+            echo '```json'
+            node tools/audiviz/overrides.mjs "$VERSION"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+      - name: Upload the tarballs of a dry run
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: audiviz-release-dry-run
+          path: .temp/audiviz-release/**/*.tgz
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 7
