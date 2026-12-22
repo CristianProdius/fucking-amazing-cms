@@ -59,13 +59,19 @@ make_tarball good with-dist "{\"version\":\"$VERSION\",\"dependencies\":{\"paylo
 make_tarball no-dist no-dist "{\"version\":\"$VERSION\"}"
 make_tarball workspace with-dist "{\"version\":\"$VERSION\",\"dependencies\":{\"payload\":\"workspace:*\"}}"
 make_tarball catalog with-dist "{\"version\":\"$VERSION\",\"dependencies\":{\"zod\":\"catalog:\"}}"
+make_tarball peer-workspace with-dist "{\"version\":\"$VERSION\",\"peerDependencies\":{\"payload\":\"workspace:*\"}}"
 make_tarball wrong-version with-dist '{"version":"4.0.0-beta.15"}'
+make_tarball nested-version with-dist "{\"version\":\"4.0.0-beta.15\",\"config\":{\"version\":\"$VERSION\"}}"
+make_tarball invalid-json with-dist "{\"version\":\"$VERSION\""
 
 expect_pass 'accepts a good tarball' verify_tarball "$WORK_DIR/good.tgz" "$VERSION"
 expect_fail 'rejects a tarball without dist/' verify_tarball "$WORK_DIR/no-dist.tgz" "$VERSION"
 expect_fail 'rejects a workspace: range' verify_tarball "$WORK_DIR/workspace.tgz" "$VERSION"
 expect_fail 'rejects a catalog: range' verify_tarball "$WORK_DIR/catalog.tgz" "$VERSION"
+expect_fail 'rejects a workspace: range in peerDependencies' verify_tarball "$WORK_DIR/peer-workspace.tgz" "$VERSION"
 expect_fail 'rejects a wrong version' verify_tarball "$WORK_DIR/wrong-version.tgz" "$VERSION"
+expect_fail 'rejects the right version in a nested field only' verify_tarball "$WORK_DIR/nested-version.tgz" "$VERSION"
+expect_fail 'rejects invalid JSON' verify_tarball "$WORK_DIR/invalid-json.tgz" "$VERSION"
 expect_fail 'rejects a missing file' verify_tarball "$WORK_DIR/missing.tgz" "$VERSION"
 
 # A bare origin and a clone, so the check runs against real refs without touching the network.
@@ -101,6 +107,23 @@ git_quiet clone --branch audiviz/main "$ORIGIN" "$OTHER"
 commit_in "$OTHER" newer
 git_quiet -C "$OTHER" push origin audiviz/main
 expect_fail 'rejects HEAD behind origin/audiviz/main' head_check_in "$CLONE"
+
+clean_check_in() {
+  (cd "$1" && check_clean_tree)
+}
+
+TREE="$WORK_DIR/tree"
+git_quiet init "$TREE"
+mkdir -p "$TREE/packages/ui"
+echo one >"$TREE/packages/ui/index.ts"
+git_quiet -C "$TREE" add packages
+commit_in "$TREE" first
+expect_pass 'accepts a clean tree' clean_check_in "$TREE"
+echo two >"$TREE/packages/ui/index.ts"
+expect_fail 'rejects an uncommitted edit under packages/' clean_check_in "$TREE"
+git_quiet -C "$TREE" checkout -- packages
+echo new >"$TREE/packages/ui/new.ts"
+expect_fail 'rejects an untracked file under packages/' clean_check_in "$TREE"
 
 if [[ "$FAILURES" -gt 0 ]]; then
   echo "$FAILURES test(s) failed"
