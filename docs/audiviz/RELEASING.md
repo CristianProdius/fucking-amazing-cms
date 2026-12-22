@@ -34,6 +34,9 @@ tools/audiviz/release.sh --dry-run 4.0.0-beta.15.audiviz.1
 tools/audiviz/release.sh 4.0.0-beta.15.audiviz.1
 ```
 
+A real release fetches `audiviz/main` and stops unless `HEAD` is exactly `origin/audiviz/main`, so
+merge and push first. `--dry-run` skips this check and works on any branch.
+
 The script stamps the version on every package upstream publishes, because Payload checks at startup
 that all its packages have the same version. The stamps are reverted when the script exits and are never committed.
 

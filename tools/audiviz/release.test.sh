@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests for the pure functions in release.sh. Run: bash tools/audiviz/release.test.sh
+# Tests for the check functions in release.sh. Run: bash tools/audiviz/release.test.sh
 set -euo pipefail
 
 TEST_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -67,6 +67,40 @@ expect_fail 'rejects a workspace: range' verify_tarball "$WORK_DIR/workspace.tgz
 expect_fail 'rejects a catalog: range' verify_tarball "$WORK_DIR/catalog.tgz" "$VERSION"
 expect_fail 'rejects a wrong version' verify_tarball "$WORK_DIR/wrong-version.tgz" "$VERSION"
 expect_fail 'rejects a missing file' verify_tarball "$WORK_DIR/missing.tgz" "$VERSION"
+
+# A bare origin and a clone, so the check runs against real refs without touching the network.
+git_quiet() {
+  git -c user.name=test -c user.email=test@example.com -c commit.gpgsign=false \
+    -c core.hooksPath=/dev/null "$@" >/dev/null 2>&1
+}
+commit_in() {
+  git_quiet -C "$1" commit --allow-empty -m "$2"
+}
+head_check_in() {
+  (cd "$1" && check_release_head)
+}
+
+ORIGIN="$WORK_DIR/origin.git"
+CLONE="$WORK_DIR/clone"
+OTHER="$WORK_DIR/other"
+git_quiet init --bare "$ORIGIN"
+git_quiet init "$CLONE"
+git_quiet -C "$CLONE" checkout -b audiviz/main
+git_quiet -C "$CLONE" remote add origin "$ORIGIN"
+commit_in "$CLONE" first
+
+expect_fail 'rejects HEAD when origin has no audiviz/main' head_check_in "$CLONE"
+git_quiet -C "$CLONE" push origin audiviz/main
+expect_pass 'accepts HEAD equal to origin/audiviz/main' head_check_in "$CLONE"
+commit_in "$CLONE" unpushed
+expect_fail 'rejects an unpushed commit' head_check_in "$CLONE"
+git_quiet -C "$CLONE" push origin audiviz/main
+
+# Only a fetch can reveal this commit: the clone's own origin/audiviz/main still equals its HEAD.
+git_quiet clone --branch audiviz/main "$ORIGIN" "$OTHER"
+commit_in "$OTHER" newer
+git_quiet -C "$OTHER" push origin audiviz/main
+expect_fail 'rejects HEAD behind origin/audiviz/main' head_check_in "$CLONE"
 
 if [[ "$FAILURES" -gt 0 ]]; then
   echo "$FAILURES test(s) failed"

@@ -49,6 +49,22 @@ verify_tarball() {
   fi
 }
 
+# Publishing is only allowed from the tip of audiviz/main on origin. The explicit refspec updates
+# origin/audiviz/main whatever fetch configuration the clone has.
+check_release_head() {
+  local head released
+  if ! git fetch --quiet --no-tags origin '+refs/heads/audiviz/main:refs/remotes/origin/audiviz/main'; then
+    echo 'cannot fetch audiviz/main from origin' >&2
+    return 1
+  fi
+  head="$(git rev-parse HEAD)" || return 1
+  released="$(git rev-parse origin/audiviz/main)" || return 1
+  if [[ "$head" != "$released" ]]; then
+    echo "HEAD is $head, but origin/audiviz/main is $released" >&2
+    return 1
+  fi
+}
+
 restore_versions() {
   git -C "$ROOT_DIR" checkout --quiet -- package.json packages
 }
@@ -82,6 +98,7 @@ main() {
   # Check everything that can block publishing before the long build.
   local tag="audiviz-v$version" remote_tag
   if [[ "$dry_run" == false ]]; then
+    check_release_head || die 'releases are published only from the tip of origin/audiviz/main'
     gh auth status >/dev/null || die 'gh is not logged in'
     [[ -z "$(git tag --list "$tag")" ]] || die "tag $tag already exists locally"
     remote_tag="$(git ls-remote --tags origin "refs/tags/$tag")" || die 'cannot reach origin'
