@@ -109,6 +109,19 @@ describe('Romanian translations', () => {
     expect(ro[key]).toBe(expected)
   })
 
+  it.each([
+    ['general:newItemsCount', 'Noi: {{count}}'],
+    ['general:nothingHereYet', 'Nu există încă nimic aici'],
+    ['general:nothingHereYetDescription', 'Adăugați primul element și va apărea aici.'],
+    ['general:saved', 'Salvat'],
+    ['localization:stateComplete', 'Complet'],
+    ['localization:stateDraft', 'Gata, nepublicat'],
+    ['localization:stateIncomplete', 'Incomplet {{filled}}/{{required}}'],
+    ['localization:stateMissing', 'Lipsește'],
+  ])('should have the AudiViz string %s', (key, expected) => {
+    expect(ro[key]).toBe(expected)
+  })
+
   it('should not have a value over 200 characters unless the English value is also long', () => {
     // Romanian runs longer than English, so a long value may be up to 1.5 times the English length.
     const tooLong = Object.keys(ro).filter((key) => {
