@@ -71,7 +71,7 @@ gh release list -R CristianProdius/fucking-amazing-cms --json tagName,isDraft
 gh release delete audiviz-v4.0.0-beta.15.audiviz.1 -R CristianProdius/fucking-amazing-cms --yes
 
 git push origin --delete audiviz-v4.0.0-beta.15.audiviz.1
-git tag -d audiviz-v4.0.0-beta.15.audiviz.1
+git tag -d audiviz-v4.0.0-beta.15.audiviz.1  # only if the tag exists locally (releases run from GitHub Actions leave none)
 ```
 
 Then run the release again.

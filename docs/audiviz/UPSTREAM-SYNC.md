@@ -46,12 +46,12 @@ git merge upstream/main
 During this merge "ours" is AudiViz and "theirs" is upstream. When two rows match a file, the more
 specific row wins: `test/audiviz` is ours although the rest of `test/` is upstream's.
 
-| Path                                                    | Policy        | Command                                                    |
-| ------------------------------------------------------- | ------------- | ---------------------------------------------------------- |
-| `packages/ui`, `packages/next`, `packages/translations` | keep ours     | `git checkout --ours -- <file>`                            |
-| everything else                                         | take upstream | `git checkout --theirs -- <file>`                          |
-| `pnpm-lock.yaml`                                        | take upstream | see "Lockfile last" below                                  |
-| `docs/audiviz`, `tools/audiviz`, `test/audiviz`         | keep ours     | `git checkout --ours -- <file>` (upstream never has these) |
+| Path                                                                                     | Policy        | Command                                                    |
+| ---------------------------------------------------------------------------------------- | ------------- | ---------------------------------------------------------- |
+| `packages/ui`, `packages/next`, `packages/translations`                                  | keep ours     | `git checkout --ours -- <file>`                            |
+| everything else                                                                          | take upstream | `git checkout --theirs -- <file>`                          |
+| `pnpm-lock.yaml`                                                                         | take upstream | see "Lockfile last" below                                  |
+| `docs/audiviz`, `tools/audiviz`, `test/audiviz`, `.github/workflows/audiviz-release.yml` | keep ours     | `git checkout --ours -- <file>` (upstream never has these) |
 
 List the conflicts with `git diff --name-only --diff-filter=U`, resolve each file, then
 `git add <file>`.
