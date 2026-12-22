@@ -140,8 +140,8 @@ export const i18n: Partial<GenericLanguages> = {
     alignRightLabel: 'Alinhar à Direita',
   },
   ro: {
-    alignCenterLabel: 'Aliniați Centrul',
-    alignJustifyLabel: 'Aliniaza Justifica',
+    alignCenterLabel: 'Aliniați la centru',
+    alignJustifyLabel: 'Aliniați stânga-dreapta',
     alignLeftLabel: 'Aliniați la stânga',
     alignRightLabel: 'Aliniați la dreapta',
   },

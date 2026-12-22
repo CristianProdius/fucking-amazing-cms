@@ -130,8 +130,8 @@ export const i18n: Partial<GenericLanguages> = {
       'Pressione Escape e depois Tab ou Shift+Tab para mover o foco para fora do editor.',
   },
   ro: {
-    decreaseLabel: 'Reducere indentare',
-    increaseLabel: 'Crește indentarea',
+    decreaseLabel: 'Reduceți indentarea',
+    increaseLabel: 'Măriți indentarea',
     keyboardHint:
       'Apăsați Escape, apoi Tab sau Shift+Tab pentru a muta focalizarea în afara editorului.',
   },

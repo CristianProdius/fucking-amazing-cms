@@ -71,7 +71,7 @@ export const i18n: Partial<GenericLanguages> = {
     label: 'Lista Ordenada',
   },
   ro: {
-    label: 'Lista ordonată',
+    label: 'Listă ordonată',
   },
   rs: {
     label: 'Уређена листа',

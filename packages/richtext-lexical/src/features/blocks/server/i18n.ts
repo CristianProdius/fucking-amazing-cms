@@ -210,9 +210,9 @@ export const i18n: Partial<GenericLanguages> = {
   },
   ro: {
     inlineBlocks: {
-      create: 'Creează {{label}}',
+      create: 'Creați {{label}}',
       edit: 'Editați {{label}}',
-      label: 'Blocuri in linie',
+      label: 'Blocuri în linie',
       remove: 'Ștergeți {{label}}',
     },
     label: 'Blocuri',

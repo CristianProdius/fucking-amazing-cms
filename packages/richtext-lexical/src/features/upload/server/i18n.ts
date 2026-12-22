@@ -71,7 +71,7 @@ export const i18n: Partial<GenericLanguages> = {
     label: 'Carregar',
   },
   ro: {
-    label: 'Încarcă',
+    label: 'Încărcare',
   },
   rs: {
     label: 'Отпреми',
