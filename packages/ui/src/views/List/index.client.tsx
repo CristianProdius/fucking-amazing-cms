@@ -442,7 +442,8 @@ export function DefaultListView(props: ListViewClientProps) {
                 )
               ) : null}
               {/* HierarchyTable handles its own empty state, skip for hierarchy views */}
-              {docs?.length === 0 &&
+              {!hierarchyData &&
+                docs?.length === 0 &&
                 (NoResults ?? (
                   <NoListResults
                     Actions={
