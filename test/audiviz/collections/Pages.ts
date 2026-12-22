@@ -8,6 +8,9 @@ export const pagesSlug = 'pages'
 export const Pages: CollectionConfig = {
   slug: pagesSlug,
   admin: {
+    components: {
+      Description: '/components/LocaleChips.js#LocaleChips',
+    },
     defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
     group: adminGroups.website,
     livePreview: {

@@ -9,9 +9,11 @@ import { ChevronIcon } from '../../icons/Chevron/index.js'
 import { LanguageIcon } from '../../icons/Language/index.js'
 import { useConfig } from '../../providers/Config/index.js'
 import { useLocale, useLocaleLoading } from '../../providers/Locale/index.js'
+import { useLocaleStatuses } from '../../providers/LocaleStatuses/index.js'
 import { useRouter } from '../../providers/RouterAdapter/index.js'
 import { useRouteTransition } from '../../providers/RouteTransition/index.js'
 import { useTranslation } from '../../providers/Translation/index.js'
+import { getLocaleStateLabel } from '../../utilities/getLocaleStateLabel.js'
 import { Button } from '../Button/index.js'
 import { Popup, PopupList } from '../Popup/index.js'
 import './index.css'
@@ -34,6 +36,7 @@ export const Localizer: React.FC<{
 
   const { i18n, t } = useTranslation()
   const locale = useLocale()
+  const localeStatuses = useLocaleStatuses()
 
   if (localization && locale) {
     const { locales } = localization
@@ -52,6 +55,7 @@ export const Localizer: React.FC<{
             <PopupList.RadioGroup>
               {locales.map((localeOption) => {
                 const localeOptionLabel = getTranslation(localeOption.label, i18n)
+                const status = localeStatuses?.[localeOption.code]
 
                 return (
                   <PopupList.RadioGroupItem
@@ -94,6 +98,11 @@ export const Localizer: React.FC<{
                     ) : (
                       <span className={`${baseClass}__locale-code`} data-locale={localeOption.code}>
                         {localeOptionLabel}
+                      </span>
+                    )}
+                    {status && (
+                      <span className={`${baseClass}__locale-state`}>
+                        {getLocaleStateLabel({ status, t })}
                       </span>
                     )}
                   </PopupList.RadioGroupItem>
