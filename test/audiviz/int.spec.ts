@@ -67,7 +67,16 @@ test.suite('AudiViz config', { config: './config.ts' }, () => {
       overrideAccess: true,
     })
 
+    const ro = await payload.findByID({
+      id: page.id,
+      collection: pagesSlug,
+      locale: 'ro',
+      overrideAccess: true,
+    })
+
     expect(ru.blocks?.[0]).toMatchObject({ blockType: 'hero', heading: 'О нас' })
+    expect(ro.blocks?.[0]).toMatchObject({ blockType: 'hero', heading: 'Despre noi' })
     expect(en.title).toBe('Despre noi')
+    expect(en.blocks?.[0]).toMatchObject({ blockType: 'hero', heading: 'Despre noi' })
   })
 })
