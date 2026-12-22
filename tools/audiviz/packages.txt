@@ -1,0 +1,11 @@
+translations
+payload
+transformer-sharp
+ui
+graphql
+next
+richtext-lexical
+drizzle
+db-postgres
+plugin-cloud-storage
+storage-s3
