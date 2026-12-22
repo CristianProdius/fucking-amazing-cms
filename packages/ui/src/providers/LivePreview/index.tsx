@@ -2,7 +2,7 @@
 import type { CollectionPreferences, LivePreviewConfig, LivePreviewURLType } from 'payload'
 
 import { DndContext } from '@dnd-kit/core'
-import React, { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react'
+import React, { useCallback, useEffect, useId, useMemo, useState } from 'react'
 
 import type { LivePreviewContextType } from './context.js'
 
@@ -51,9 +51,14 @@ export const LivePreviewProvider: React.FC<LivePreviewProviderProps> = ({
   const [shouldRenderIframe, setShouldRenderIframe] =
     useState<LivePreviewContextType['shouldRenderIframe']>(isLivePreviewing)
 
+  const { collectionSlug, globalSlug } = useDocumentInfo()
+  const { setPreference } = usePreferences()
+
   /**
    * Rendering the iframe is a one-way event, e.g. defer load and never unmount.
    * This way, subsequent toggles will appear to load instantly.
+   *
+   * Stores the choice, so the next document opens the same way.
    */
   const setIsLivePreviewing = useCallback<LivePreviewContextType['setIsLivePreviewing']>(
     (livePreviewing) => {
@@ -62,9 +67,29 @@ export const LivePreviewProvider: React.FC<LivePreviewProviderProps> = ({
       }
 
       _setIsLivePreviewing(livePreviewing)
+
+      if (livePreviewing !== isLivePreviewing) {
+        void setPreference<CollectionPreferences>(
+          collectionSlug ? `collection-${collectionSlug}` : `global-${globalSlug}`,
+          {
+            editViewType: livePreviewing ? 'live-preview' : 'default',
+          },
+          true,
+        )
+      }
     },
-    [],
+    [collectionSlug, globalSlug, isLivePreviewing, setPreference],
   )
+
+  /**
+   * Below 1024px the preview covers the form, so it only opens when the editor asks for it.
+   * The server cannot know the width. This does not store a choice: the editor made none.
+   */
+  useEffect(() => {
+    if (!window.matchMedia('(min-width: 1024px)').matches) {
+      _setIsLivePreviewing(false)
+    }
+  }, [])
 
   const breakpoints: LivePreviewConfig['breakpoints'] = useMemo(
     () => [
@@ -99,12 +124,6 @@ export const LivePreviewProvider: React.FC<LivePreviewProviderProps> = ({
   // Tracks when any preview (iframe or popup) signals it's ready
   // Used to trigger an initial sync to newly opened previews
   const [lastReadyAt, setLastReadyAt] = useState<number>(0)
-
-  const { collectionSlug, globalSlug } = useDocumentInfo()
-
-  const isFirstRender = useRef(true)
-
-  const { setPreference } = usePreferences()
 
   const iframeRef = React.useRef<HTMLIFrameElement>(null)
 
@@ -241,21 +260,6 @@ export const LivePreviewProvider: React.FC<LivePreviewProviderProps> = ({
       window.removeEventListener('message', handleMessage)
     }
   }, [url])
-
-  useEffect(() => {
-    if (isFirstRender.current) {
-      isFirstRender.current = false
-      return
-    }
-
-    void setPreference<CollectionPreferences>(
-      collectionSlug ? `collection-${collectionSlug}` : `global-${globalSlug}`,
-      {
-        editViewType: isLivePreviewing ? 'live-preview' : 'default',
-      },
-      true,
-    )
-  }, [isLivePreviewing, setPreference, collectionSlug, globalSlug])
 
   const dndContextID = useId()
 
