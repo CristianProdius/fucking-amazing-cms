@@ -50,6 +50,21 @@ describe('Romanian translations', () => {
     expect(withCedilla).toEqual([])
   })
 
+  it.each([
+    ['authentication:logOut', 'Deconectați-vă'],
+    ['general:close', 'Închideți'],
+    ['general:create', 'Creați'],
+    ['general:delete', 'Ștergeți'],
+    ['general:edit', 'Editați'],
+    ['general:save', 'Salvați'],
+    ['general:showAllLabel', 'Afișați toate {{label}}'],
+    ['general:sortByLabelDirection', 'Sortați după {{label}} {{direction}}'],
+    ['upload:cancelUpload', 'Anulați încărcarea'],
+    ['version:restoreAsDraft', 'Restaurați ca proiect'],
+  ])('should address the user formally in %s', (key, expected) => {
+    expect(ro[key]).toBe(expected)
+  })
+
   it('should not have a value over 200 characters unless the English value is also long', () => {
     // Romanian runs longer than English, so a long value may be up to 1.5 times the English length.
     const tooLong = Object.keys(ro).filter((key) => {
