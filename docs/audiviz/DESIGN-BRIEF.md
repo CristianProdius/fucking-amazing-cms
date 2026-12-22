@@ -16,6 +16,12 @@ They should be able to answer three questions without help: what needs my attent
 4. Every empty screen says what belongs there and offers one action.
 5. Never use colour alone. Every status has an icon and a word.
 
+## Romanian wording
+
+- Address the editor formally, with the „dumneavoastră” verb forms: „Publicați”, „Salvați”, „Încărcați”. Payload's own button „Publicați în Română” already does this. Strings in the informal form need changing, including some in our own planned overrides, such as „Salvează ciorna”, which becomes „Salvați ciorna”.
+- A draft is always „Ciornă”. Stock Payload says „Proiect”, which here means a project, so the AudiViz CMS overrides those strings (plan 02, `romanianOverrides`). The artifact never shows „Salvați proiectul”.
+- Published content with newer edits is always „Modificat”. Stock Payload says „Schimbat” in the editor (`version:changed`) and „Proiect (are versiune publicată)” in the list (`version:draftHasPublishedVersion`). Set both to „Modificat” in the same overrides, or use our own status cell in the list.
+
 ## Navigation
 
 Five groups, in this order:
@@ -39,20 +45,24 @@ A list of tasks, not statistics. Each widget shows a count, the three newest ite
 | Widget                                    | Romanian title         | Shows                                                                  | Data it needs                                                                                                                                                                                     |
 | ----------------------------------------- | ---------------------- | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | New contact messages and newsletter leads | Mesaje și abonări noi  | Name, date, first line of the message                                  | Messages already have a status: New, Read, Responded, Spam. Newsletter sign-ups have none that means "new" (theirs is Subscribed, Unsubscribed or Bounced), so count them by date or add a marker |
-| Drafts awaiting publish                   | Ciorne de publicat     | Title, who edited last, when                                           | Built in for news and pages; the last editor is stored but hidden by default. Projects have no drafts yet                                                                                         |
+| Drafts awaiting publish                   | Ciorne de publicat     | Title, who edited last, when                                           | Built in for news, pages, and the header and footer; the last editor is stored but hidden by default. Projects have no drafts yet                                                                 |
 | Untranslated content                      | Conținut netradus      | One count for Russian and one for English; title and missing language  | Completeness per language, computed on save                                                                                                                                                       |
 | Missing SEO fields                        | Câmpuri SEO lipsă      | Pages and articles without a search title, description or social image | The SEO fields below                                                                                                                                                                              |
 | Documents to check                        | Documente de verificat | Documents that expire within 30 days or have no summary                | The new documents library, with a summary and an optional expiry date                                                                                                                             |
 
 - When a widget has nothing to show it says "Nothing needs attention" / „Nimic de rezolvat”.
-- Above the widgets, three quick actions: "Write an article" / „Scrie un articol”, "Edit a page" / „Editează o pagină”, "Upload a document" / „Încarcă un document”.
+- Above the widgets, three quick actions: "Write an article" / „Scrieți un articol”, "Edit a page" / „Editați o pagină”, "Upload a document" / „Încărcați un document”.
 - The design must work with one widget and with all five.
 
 ## Editor
 
 ### Header
 
-Title, publish status, language chips, then Save draft and Publish. The Publish button names the language it publishes, for example „Publicați în Română”, because Payload 4 publishes the active language by default.
+Title, publish status, language chips, then the autosave state and Publish.
+
+News, pages, and the header and footer save themselves one second after a change, so Payload hides the Save draft button there. Show „Se salvează…” while saving and „Salvat” afterwards. Stock Payload shows only the first, as „Salvare...”; „Salvat” needs our own component. If the team prefers a button, `showSaveDraftButton: true` in the autosave settings brings it back, as „Salvați ciorna”.
+
+The Publish button names the language it publishes, for example „Publicați în Română”, because Payload 4 publishes the active language by default.
 
 ### Language chips
 
@@ -73,7 +83,7 @@ Show all six states, at the full size used in the editor and the small size used
 
 1. **Content / Conținut**: the fields and page sections.
 2. **SEO**: everything below, for the current language. A plain checklist sits on top: "Title ✓, Description missing, Social image missing". No numeric score.
-3. **Translations / Traduceri**: one row per language with its state and a "Start from Romanian" / „Pornește de la română” action. Translating shows the Romanian text beside the field, so nobody has to switch tabs to compare.
+3. **Translations / Traduceri**: one row per language with its state and a "Start from Romanian" / „Porniți de la română” action. Translating shows the Romanian text beside the field, so nobody has to switch tabs to compare. We have not yet assessed what this costs to build.
 
 SEO tab fields:
 
@@ -103,7 +113,7 @@ Only the web address, the publish date and the language states. If the preview l
 
 - Columns: title, publish status chip, language chips, last edited by, last edited.
 - Publish status is stored per language. The list shows it for the language being viewed, and the language chips show the rest.
-- Publish status has three values: Draft / Ciornă, Published / Publicat, Changed / Modificat. Projects only have the first two until we turn on drafts for them.
+- Publish status has three values: Draft / Ciornă, Published / Publicat, Changed / Modificat (see Romanian wording). Projects only have the first two until we turn on drafts for them.
 - Saved views above the table: "All" / „Toate”, "Needs translation" / „De tradus”, "Drafts" / „Ciorne”, "Published" / „Publicate”.
 - Dates read `22 decembrie 2026, 15:05`.
 - Show the normal list, the empty list, and a search without results.
@@ -133,7 +143,7 @@ Values from the AudiViz website (`apps/web/tailwind.config.ts`, `apps/web/src/ap
 | Cream background | `#FAF9F6`                       |                                   |
 | Font             | Geist, with Geist Mono for code |                                   |
 
-- `#9747FF` only just passes for text on white and fails on cream. Use it for button backgrounds with white text, icons and focus rings. Use `#6D28D9` for purple text and links.
+- `#9747FF` only just passes for text on white and fails on cream. Use it for button backgrounds with white text and for the focus ring. Use `#6D28D9` for purple text, links and icons.
 - On dark backgrounds neither purple is readable as text (3.10:1 and 1.97:1 on `#2C2C2C`, the stock dark page background). Propose a lighter purple for dark mode, for the focus ring too: `#9747FF` is only 2.60:1 on `#383838`, the stock dark panel.
 - Body text in the admin is 12px in stock Payload 4. Propose a larger base size, at least 14px.
 - The admin is a working tool. Use purple for the main action and the current item, not for large areas.
@@ -145,6 +155,7 @@ The target is WCAG 2.2 AA.
 - Text contrast is at least 4.5:1. Controls, icons and focus rings are at least 3:1.
 - Click targets are at least 24×24px. The website uses 44px; use that for primary actions.
 - The website's focus ring is 3px with a 2px offset. Use the same one here. Stock Payload uses 1px, and text fields show focus only by changing their border colour, so design the focused field as well.
+- The focused field or button must stay visible. Sticky headers, the control bar and the preview must not cover it (WCAG 2.2, 2.4.11 Focus Not Obscured).
 - Everything works from the keyboard. Moving a page section must have buttons as well as dragging.
 - The page still works at 200% text size and at 320px width.
 - The website offers a dyslexia-friendly font (OpenDyslexic) and several high-contrast modes. The layout must survive a wider font, so leave room in chips and buttons.
@@ -181,7 +192,7 @@ Rules for the theme:
 
 - Set the variables for `[data-theme='light']` and `[data-theme='dark']`. Do not use `--ramp-*` variables; they are Payload's raw palette.
 - Payload's variables are in `@layer payload-default`, and CSS outside a layer always wins over them. A theme written outside a layer would therefore also replace the high-contrast palette under `html[data-enhanced-contrast]`. The theme must set high-contrast values too.
-- Geist needs no change in the fork. The AudiViz CMS loads it and passes its class through `htmlProps` on `RootLayout`. The theme then sets `--font-family-sans`, `--text-heading-family`, `--font-family-mono` and `--text-mono-family` on `html[data-theme]`; headings do not follow the first one.
+- Geist needs no change in the fork. The AudiViz CMS will load it and pass its class through `htmlProps` on `RootLayout`. The theme then sets `--font-family-sans`, `--text-heading-family`, `--font-family-mono` and `--text-mono-family` on `html[data-theme]`; headings do not follow the first one.
 - Ordinary popup menus use `--color-bg-elevated`. `--color-bg-menu` belongs to the dark popup style: it is `#1E1E1E` in both modes and carries light text (`--color-text-ontooltip`), so keep it dark.
 - Breakpoints are 400, 768, 1024 and 1440px.
 
@@ -191,7 +202,8 @@ Rules for the theme:
 
 - **Configuration only**: fonts and colours, dashboard widgets, the publish status chip, language chips as a list column, the text and action of empty lists, saved views, the Content, SEO and Translations tabs, and language chips in the editor's control bar.
 - **Our own navigation component or a small patch**: icons, counts and a fixed group order.
-- **A change in the fork**: language chips beside the title, a badge on a tab, translation progress in the language switcher, how the preview shares the screen with the form, the contents of a grid card, and empty states inside folder views and related-item tables.
+- **A change in the fork**: language chips beside the title, a badge on a tab, translation progress in the language switcher, how the preview shares the screen with the form, the contents of a grid card, empty states inside folder views and related-item tables, the order of the document controls (the editor header above), and the bulk upload flow (the short form after an upload in the documents library).
+- **Not assessed yet**: the Romanian text beside each field while translating.
 
 ## What the artifact shows
 
