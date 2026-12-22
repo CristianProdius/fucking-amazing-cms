@@ -1,6 +1,6 @@
 # Releasing the fork for AudiViz
 
-AudiViz installs 11 packages of this fork from tarballs attached to a GitHub prerelease. The list is
+AudiViz installs 12 packages of this fork from tarballs attached to a GitHub prerelease. The list is
 in `tools/audiviz/packages.txt`.
 
 ## Version

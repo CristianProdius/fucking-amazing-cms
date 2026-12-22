@@ -9,3 +9,4 @@ drizzle
 db-postgres
 plugin-cloud-storage
 storage-s3
+plugin-seo
