@@ -10,6 +10,11 @@ export const Pages: CollectionConfig = {
   admin: {
     defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
     group: adminGroups.website,
+    livePreview: {
+      openByDefault: true,
+      // Any page of the same server will do: the tests only look at the layout.
+      url: '/api/access',
+    },
     useAsTitle: 'title',
   },
   fields: [
