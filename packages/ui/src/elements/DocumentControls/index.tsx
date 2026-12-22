@@ -266,19 +266,6 @@ export const DocumentControls: React.FC<DocumentControlsProps> = (props) => {
                     <RenderCustomComponent CustomComponent={CustomStatus} Fallback={<Status />} />
                   </li>
                 )}
-                {hasSavePermission &&
-                  autosaveEnabled &&
-                  !unsavedDraftWithValidations &&
-                  !isTrashed && (
-                    <li className={`${baseClass}__list-item`}>
-                      <Autosave
-                        collection={collectionConfig}
-                        global={globalConfig}
-                        id={id}
-                        publishedDocUpdatedAt={data?.createdAt}
-                      />
-                    </li>
-                  )}
               </Fragment>
             )}
             {collectionConfig?.timestamps &&
@@ -315,6 +302,18 @@ export const DocumentControls: React.FC<DocumentControlsProps> = (props) => {
               <SchedulePublishButton disabled={readOnlyForIncomingUser} />
             )}
           </div>
+          {variant === 'default' &&
+            hasSavePermission &&
+            autosaveEnabled &&
+            !unsavedDraftWithValidations &&
+            !isTrashed && (
+              <Autosave
+                collection={collectionConfig}
+                global={globalConfig}
+                id={id}
+                publishedDocUpdatedAt={data?.createdAt}
+              />
+            )}
           {hasSavePermission && !isTrashed && !readOnlyForIncomingUser && (
             <Fragment>
               {collectionHasDraftsEnabled || globalHasDraftsEnabled ? (
