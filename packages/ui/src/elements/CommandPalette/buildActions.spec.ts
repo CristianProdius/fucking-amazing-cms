@@ -154,4 +154,29 @@ describe('filterActions', () => {
     expect(filtered).toHaveLength(1)
     expect(filtered[0].actions.map((a) => a.id)).toEqual(['collection-pages'])
   })
+
+  it('orders groups by their best match, keeping nav order for ties and an empty query', () => {
+    const makeGroup = (label: string, actionLabels: string[]) => ({
+      actions: actionLabels.map((actionLabel) => ({
+        id: `collection-${actionLabel}`,
+        type: 'collection' as const,
+        href: `/admin/collections/${actionLabel}`,
+        label: actionLabel,
+      })),
+      label,
+    })
+    const groups = [
+      makeGroup('Weak', ['Uploads Twos']),
+      makeGroup('Best', ['Blog Posts', 'Posts']),
+      makeGroup('Tied', ['Posts']),
+    ]
+
+    expect(filterActions(groups, 'posts').map(({ label }) => label)).toEqual([
+      'Best',
+      'Tied',
+      'Weak',
+    ])
+    expect(filterActions(groups, 'posts')[0].actions[0].label).toBe('Posts')
+    expect(filterActions(groups, '').map(({ label }) => label)).toEqual(['Weak', 'Best', 'Tied'])
+  })
 })
