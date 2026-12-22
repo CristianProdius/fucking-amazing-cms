@@ -129,7 +129,7 @@ export type AuthorshipFieldArgs = {
  * Builds the `createdBy` field. Exported so it can be added to a collection's (or global's)
  * `fields` to customize the field (e.g. unhide or relabel it) while keeping the stamping hooks.
  *
- * `overrides` win for `label`, `relationTo`, etc.; `access`/`admin` merge onto the secure
+ * `overrides` win for `label`, `relationTo`, etc.; `access`/`admin`/`custom` merge onto the
  * defaults, and the stamping/duplicate hooks are always kept (caller hooks are appended).
  */
 export const createCreatedByField = ({
@@ -146,6 +146,8 @@ export const createCreatedByField = ({
     // Not writable under enforced access; only overrideAccess (trusted) callers can supply a value.
     access: { create: () => false, update: () => false, ...overrides?.access },
     admin: { disabled: { bulkEdit: true }, hidden: true, ...overrides?.admin },
+    // A save by another user must not turn the other locales into drafts.
+    custom: { ignoreForLocalizedStatus: true, ...overrides?.custom },
     hooks: {
       ...overrides?.hooks,
       beforeChange: [setCreatedBy, ...(overrides?.hooks?.beforeChange ?? [])],
@@ -174,6 +176,8 @@ export const createUpdatedByField = ({
     // Not writable under enforced access; only overrideAccess (trusted) callers can supply a value.
     access: { create: () => false, update: () => false, ...overrides?.access },
     admin: { disabled: { bulkEdit: true }, hidden: true, ...overrides?.admin },
+    // A save by another user must not turn the other locales into drafts.
+    custom: { ignoreForLocalizedStatus: true, ...overrides?.custom },
     hooks: {
       ...overrides?.hooks,
       beforeChange: [setUpdatedBy, ...(overrides?.hooks?.beforeChange ?? [])],

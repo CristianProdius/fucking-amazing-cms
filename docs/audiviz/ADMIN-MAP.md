@@ -118,15 +118,16 @@ Everything else should start as config in the AudiViz CMS.
 
 ## Added by the fork in release .4
 
-| Surface              | Option                                                                                                                 | Code                                                               |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Count in the nav     | `custom: { navBadge: { where } }` on a collection; access control applies                                              | `elements/Nav/getNavBadgeCounts.ts`                                |
-| Icon in the nav      | `admin.components.Icon`, as in the grid; globals always get the document icon                                          | `elements/Nav/index.client.tsx`                                    |
-| Command palette      | Groups follow `admin.group` in nav order                                                                               | `elements/CommandPalette/buildActions.ts`                          |
-| Autosave state       | None: always beside Publish. Classes `.autosave` and `.autosave-saved`                                                 | `elements/Autosave/index.tsx`                                      |
-| Width of the preview | `--live-preview-width`, 50% by default, from 1024px                                                                    | `elements/LivePreview/Window/index.css`                            |
-| State per language   | `useLocaleStatuses()` and `getLocaleStateLabel()` from `@payloadcms/ui`; the switcher shows them without configuration | `utilities/getLocaleStatus.ts`, `providers/LocaleStatuses`         |
-| Empty tables         | Strings `general:nothingHereYet` and `general:nothingHereYetDescription`                                               | `elements/RelationshipTable`, `views/HierarchyList/HierarchyTable` |
+| Surface              | Option                                                                                                                                              | Code                                                                 |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Count in the nav     | `custom: { navBadge: { where } }` on a collection; access control applies                                                                           | `elements/Nav/getNavBadgeCounts.ts`                                  |
+| Icon in the nav      | `admin.components.Icon`, as in the grid; globals always get the document icon                                                                       | `elements/Nav/index.client.tsx`                                      |
+| Command palette      | Groups follow `admin.group` in nav order                                                                                                            | `elements/CommandPalette/buildActions.ts`                            |
+| Autosave state       | None: always beside Publish. Classes `.autosave` and `.autosave-saved`                                                                              | `elements/Autosave/index.tsx`                                        |
+| Width of the preview | `--live-preview-width`, 50% by default, from 1024px                                                                                                 | `elements/LivePreview/Window/index.css`                              |
+| State per language   | `useLocaleStatuses()` and `getLocaleStateLabel()` from `@payloadcms/ui`; the switcher shows them without configuration                              | `utilities/getLocaleStatus.ts`, `providers/LocaleStatuses`           |
+| Empty tables         | Strings `general:nothingHereYet` and `general:nothingHereYetDescription`                                                                            | `elements/RelationshipTable`, `views/HierarchyList/HierarchyTable`   |
+| Draft state          | `custom: { ignoreForLocalizedStatus: true }` on a shared field: a change to it leaves other languages alone. Built into `createdBy` and `updatedBy` | `packages/payload/src/versions/drafts/hasNonLocalizedDataChanged.ts` |
 
 ## Known upstream test failures
 

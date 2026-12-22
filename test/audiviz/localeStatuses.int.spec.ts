@@ -54,4 +54,64 @@ test.suite('AudiViz language states', { config: './config.ts' }, () => {
 
     expect(await getStates()).toEqual({ en: 'missing', ro: 'changed', ru: 'draft' })
   })
+
+  test('should keep the other languages published when another user edits one', async ({
+    payload,
+  }) => {
+    const {
+      docs: [firstUser],
+    } = await payload.find({
+      collection: usersSlug,
+      overrideAccess: true,
+      where: { email: { equals: devUser.email } },
+    })
+    const secondUser = await payload.create({
+      collection: usersSlug,
+      data: { email: 'second-editor@audiviz.test', password: 'test', role: 'editor' },
+      overrideAccess: true,
+    })
+    const page = await payload.create({
+      collection: pagesSlug,
+      data: { slug: 'autor', _status: 'published', pageType: 'standard', title: 'Autor' },
+      locale: 'ro',
+      overrideAccess: true,
+      user: firstUser,
+    })
+
+    for (const [locale, title] of [
+      ['ru', 'Автор'],
+      ['en', 'Author'],
+    ] as const) {
+      await payload.update({
+        id: page.id,
+        collection: pagesSlug,
+        data: { _status: 'published', title },
+        locale,
+        overrideAccess: true,
+        user: firstUser,
+      })
+    }
+
+    await payload.update({
+      id: page.id,
+      collection: pagesSlug,
+      data: { _status: 'draft', title: 'Autorul' },
+      draft: true,
+      locale: 'ro',
+      overrideAccess: true,
+      user: secondUser,
+    })
+
+    const draft = await payload.findByID({
+      id: page.id,
+      collection: pagesSlug,
+      depth: 0,
+      draft: true,
+      locale: 'all',
+      overrideAccess: true,
+    })
+
+    expect(draft.updatedBy).toMatchObject({ value: secondUser.id })
+    expect(draft._status).toEqual({ en: 'published', ro: 'draft', ru: 'published' })
+  })
 })

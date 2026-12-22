@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 
 import type { Field } from '../../fields/config/types.js'
+import type { JsonObject } from '../../types/index.js'
 
 import { hasNonLocalizedDataChanged } from './hasNonLocalizedDataChanged.js'
 
@@ -557,6 +558,42 @@ describe('virtual fields', () => {
         configBlockReferences: [],
         fields: [{ name: 'computed', type: 'text', virtual: true }],
       }),
+    ).toBe(false)
+  })
+})
+
+describe('fields with ignoreForLocalizedStatus', () => {
+  const custom = { ignoreForLocalizedStatus: true }
+  const child: Field = { name: 'text', type: 'text' }
+
+  it.each<{ after: JsonObject; before: JsonObject; field: Field; name: string }>([
+    {
+      name: 'a field',
+      after: { text: 'After' },
+      before: { text: 'Before' },
+      field: { ...child, custom },
+    },
+    {
+      name: 'a field in an array row',
+      after: { rows: [{ id: '1', text: 'After' }] },
+      before: { rows: [{ id: '1', text: 'Before' }] },
+      field: { name: 'rows', type: 'array', fields: [{ ...child, custom }] },
+    },
+    {
+      name: 'the children of a row',
+      after: { text: 'After' },
+      before: { text: 'Before' },
+      field: { type: 'row', custom, fields: [child] },
+    },
+    {
+      name: 'the children of a tab',
+      after: { tab: { text: 'After' } },
+      before: { tab: { text: 'Before' } },
+      field: { type: 'tabs', tabs: [{ name: 'tab', custom, fields: [child] }] },
+    },
+  ])('should ignore $name', ({ after, before, field }) => {
+    expect(
+      hasNonLocalizedDataChanged({ after, before, configBlockReferences: [], fields: [field] }),
     ).toBe(false)
   })
 })

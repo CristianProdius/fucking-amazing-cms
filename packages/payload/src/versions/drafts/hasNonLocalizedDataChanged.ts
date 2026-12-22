@@ -11,6 +11,10 @@ type HasNonLocalizedDataChangedArgs = {
   fields: Field[]
 }
 
+/**
+ * Whether data shared by every locale changed. Fields, and everything inside them, are left out with
+ * `custom: { ignoreForLocalizedStatus: true }`: use it for bookkeeping that changes on every save.
+ */
 export const hasNonLocalizedDataChanged = ({
   after,
   before,
@@ -19,7 +23,11 @@ export const hasNonLocalizedDataChanged = ({
 }: HasNonLocalizedDataChangedArgs): boolean => {
   for (const field of fields) {
     // Skipping localized containers also skips their implicitly localized children.
-    if (fieldIsVirtual(field) || ('localized' in field && field.localized)) {
+    if (
+      fieldIsVirtual(field) ||
+      ('localized' in field && field.localized) ||
+      field.custom?.ignoreForLocalizedStatus === true
+    ) {
       continue
     }
 
@@ -71,7 +79,11 @@ export const hasNonLocalizedDataChanged = ({
       }
     } else if (field.type === 'tabs') {
       for (const tab of field.tabs) {
-        if (fieldIsVirtual(tab) || ('localized' in tab && tab.localized)) {
+        if (
+          fieldIsVirtual(tab) ||
+          ('localized' in tab && tab.localized) ||
+          tab.custom?.ignoreForLocalizedStatus === true
+        ) {
           continue
         }
 
