@@ -41,6 +41,15 @@ describe('Romanian translations', () => {
     )
   })
 
+  it('should use comma-below letters instead of the legacy cedilla forms', () => {
+    // Escaped because the two forms look the same in most fonts.
+    const withCedilla = Object.keys(ro).filter((key) =>
+      /[\u015E\u015F\u0162\u0163]/.test(ro[key] ?? ''),
+    )
+
+    expect(withCedilla).toEqual([])
+  })
+
   it('should not have a value over 200 characters unless the English value is also long', () => {
     // Romanian runs longer than English, so a long value may be up to 1.5 times the English length.
     const tooLong = Object.keys(ro).filter((key) => {
