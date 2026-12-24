@@ -71,6 +71,7 @@ export const News: CollectionConfig = {
   versions: {
     drafts: {
       autosave: { interval: 1000 },
+      schedulePublish: true,
     },
   },
 }

@@ -3,6 +3,8 @@ import type { User } from '../../index.js'
 import type { TaskConfig } from '../../queues/config/types/taskTypes.js'
 import type { SchedulePublishTaskInput } from './types.js'
 
+import { hasLocalizeStatusEnabled } from '../../utilities/getVersionsConfig.js'
+
 type Args = {
   authCollectionSlugs: string[]
   collections: string[]
@@ -39,7 +41,7 @@ export const getSchedulePublishTask = ({
         user.collection = input.user.relationTo
       }
 
-      const isPublishAllLocales = input.locale === undefined
+      const isAllLocales = input.locale === undefined
 
       if (input.doc) {
         const collectionSlug = input.doc.relationTo
@@ -60,14 +62,20 @@ export const getSchedulePublishTask = ({
           depth: 0,
           locale: input.locale,
           overrideAccess: user === null,
-          publishAllLocales: _status === 'published' && isPublishAllLocales,
+          publishAllLocales: _status === 'published' && isAllLocales,
           req,
+          // `_status: 'draft'` alone withdraws only the default locale when each locale has its own.
+          unpublishAllLocales:
+            _status === 'draft' &&
+            isAllLocales &&
+            hasLocalizeStatusEnabled(req.payload.collections[collectionSlug]!.config),
           user,
         })
       }
 
       if (input.global) {
         const globalSlug = input.global
+        const globalConfig = req.payload.globals.config.find(({ slug }) => slug === globalSlug)
 
         await req.payload.updateGlobal({
           slug: globalSlug,
@@ -77,8 +85,10 @@ export const getSchedulePublishTask = ({
           depth: 0,
           locale: input.locale,
           overrideAccess: user === null,
-          publishAllLocales: _status === 'published' && isPublishAllLocales,
+          publishAllLocales: _status === 'published' && isAllLocales,
           req,
+          unpublishAllLocales:
+            _status === 'draft' && isAllLocales && hasLocalizeStatusEnabled(globalConfig!),
           user,
         })
       }

@@ -1,5 +1,6 @@
 import type { TFunction } from '@payloadcms/translations'
 
+import { getTranslation } from '@payloadcms/translations'
 import { en } from '@payloadcms/translations/languages/en'
 
 import type { LabelFunction, StaticLabel } from '../config/types.js'
@@ -73,7 +74,8 @@ export class ValidationError extends APIError<{
 
             if (typeof f.label === 'object') {
               if (req?.i18n?.language) {
-                return `${localePrefix}${f.label[req.i18n.language]}`
+                // A label can lack the language of the admin.
+                return `${localePrefix}${getTranslation(f.label, req.i18n)}`
               }
 
               return `${localePrefix}${f.label[Object.keys(f.label)[0]!]}`

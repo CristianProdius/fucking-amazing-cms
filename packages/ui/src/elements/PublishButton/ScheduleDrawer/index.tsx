@@ -7,6 +7,7 @@ import { TZDateMini as TZDate } from '@date-fns/tz/date/mini'
 import { getTranslation } from '@payloadcms/translations'
 import { endOfDay, isSameDay, startOfDay } from 'date-fns'
 import { transpose } from 'date-fns/transpose'
+import { hasLocalizeStatusEnabled } from 'payload/shared'
 import React, { useCallback, useMemo } from 'react'
 import { toast } from 'sonner'
 
@@ -17,6 +18,7 @@ import { Radio } from '../../../fields/RadioGroup/Radio/index.js'
 import { useConfig } from '../../../providers/Config/index.js'
 import { useDocumentInfo } from '../../../providers/DocumentInfo/index.js'
 import { useDocumentTitle } from '../../../providers/DocumentTitle/index.js'
+import { useLocale } from '../../../providers/Locale/index.js'
 import { useServerFunctions } from '../../../providers/ServerFunctions/index.js'
 import { useTranslation } from '../../../providers/Translation/index.js'
 import { Banner } from '../../Banner/index.js'
@@ -39,11 +41,6 @@ type Props = {
   slug: string
 }
 
-const defaultLocaleOption = {
-  label: 'All',
-  value: 'all',
-}
-
 export const ScheduleDrawer: React.FC<Props> = ({
   slug,
   onUpcomingChange,
@@ -57,6 +54,7 @@ export const ScheduleDrawer: React.FC<Props> = ({
       },
       localization,
     },
+    getEntityConfig,
   } = useConfig()
   const { id, collectionSlug, globalSlug } = useDocumentInfo()
   const { title } = useDocumentTitle()
@@ -68,7 +66,15 @@ export const ScheduleDrawer: React.FC<Props> = ({
   // timezone changes
   const [now, setNow] = React.useState(() => new Date())
   const [timezone, setTimezone] = React.useState<string>(defaultTimezone)
-  const [locale, setLocale] = React.useState<{ label: string; value: string }>(defaultLocaleOption)
+  const currentLocale = useLocale()
+  const hasLocalizedStatus = hasLocalizeStatusEnabled(
+    getEntityConfig(collectionSlug ? { collectionSlug } : { globalSlug }),
+  )
+  // All locales can only be published together when every one of them is complete, so start with
+  // the one that is open.
+  const [localeCode, setLocaleCode] = React.useState<string>(
+    hasLocalizedStatus && currentLocale?.code ? currentLocale.code : 'all',
+  )
   const [processing, setProcessing] = React.useState(false)
   const modalTitle = t('general:schedulePublishFor', { title })
   const [upcoming, setUpcoming] = React.useState<UpcomingEvent[]>()
@@ -85,13 +91,13 @@ export const ScheduleDrawer: React.FC<Props> = ({
         value: code,
       }))
 
-      options.unshift(defaultLocaleOption)
+      options.unshift({ label: t('general:allLocales'), value: 'all' })
 
       return options
     }
 
     return []
-  }, [localization, i18n])
+  }, [localization, i18n, t])
 
   const fetchUpcoming = React.useCallback(async () => {
     const docs = await getUpcomingScheduledPublish({ id, collectionSlug, globalSlug })
@@ -152,8 +158,8 @@ export const ScheduleDrawer: React.FC<Props> = ({
 
     let localeToPublish: string
 
-    if (typeof locale === 'object' && locale.value !== 'all' && type === 'publish') {
-      localeToPublish = locale.value
+    if (localeCode !== 'all' && (type === 'publish' || hasLocalizedStatus)) {
+      localeToPublish = localeCode
     }
 
     try {
@@ -193,7 +199,8 @@ export const ScheduleDrawer: React.FC<Props> = ({
     }
   }, [
     date,
-    locale,
+    hasLocalizedStatus,
+    localeCode,
     type,
     t,
     schedulePublish,
@@ -326,13 +333,16 @@ export const ScheduleDrawer: React.FC<Props> = ({
             />
           )}
         </div>
-        {localeOptions.length > 0 && type === 'publish' && (
+        {localeOptions.length > 0 && (type === 'publish' || hasLocalizedStatus) && (
           <div className={`${baseClass}__section`}>
-            <FieldLabel label={t('localization:localeToPublish')} />
+            <FieldLabel
+              label={t(type === 'publish' ? 'localization:localeToPublish' : 'general:locale')}
+            />
             <ReactSelect
-              onChange={(e) => setLocale(e as { label: string; value: string })}
+              isClearable={false}
+              onChange={(e) => setLocaleCode((e as { value: string }).value)}
               options={localeOptions}
-              value={locale}
+              value={localeOptions.find(({ value }) => value === localeCode)}
             />
           </div>
         )}
