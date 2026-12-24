@@ -7,6 +7,7 @@ import type { WorkflowConfig, WorkflowHandler } from '../../config/types/workflo
 import type { RunJobsSilent } from '../../localAPI.js'
 import type { RunJobResult } from './runJob/index.js'
 
+import { getDataLoader } from '../../../collections/dataloader.js'
 import { Forbidden } from '../../../errors/Forbidden.js'
 import { isolateObjectProperty } from '../../../utilities/isolateObjectProperty.js'
 import { jobsCollectionSlug } from '../../config/collection.js'
@@ -80,6 +81,31 @@ export type RunJobsResult = {
    * Out of the jobs that were queried & processed (within the set limit), how many are remaining and retryable?
    */
   remainingJobsFromQueried: number
+}
+
+/**
+ * Local API calls write the locale, user, context and more onto the request they are given.
+ * Jobs run in parallel, so each one needs its own copy of everything those calls write.
+ */
+const createJobRequest = ({ req }: { req: PayloadRequest }): PayloadRequest => {
+  const jobReq = isolateObjectProperty(req, [
+    'context',
+    'fallbackLocale',
+    'file',
+    'locale',
+    'payloadDataLoader',
+    'payloadUploadSizes',
+    'query',
+    'transactionID',
+    'user',
+  ])
+
+  jobReq.context = { ...req.context }
+  jobReq.query = { ...req.query }
+  // A data loader keeps using the request it was created with.
+  jobReq.payloadDataLoader = getDataLoader(jobReq)
+
+  return jobReq
 }
 
 export const runJobs = async (args: RunJobsArgs): Promise<RunJobsResult> => {
@@ -357,7 +383,7 @@ export const runJobs = async (args: RunJobsArgs): Promise<RunJobsResult> => {
     if (!job.workflowSlug && !job.taskSlug) {
       throw new Error('Job must have either a workflowSlug or a taskSlug')
     }
-    const jobReq = isolateObjectProperty(req, 'transactionID')
+    const jobReq = createJobRequest({ req })
 
     let workflowConfig: undefined | WorkflowConfig = undefined
 

@@ -5,6 +5,34 @@ import type { SchedulePublishTaskInput } from './types.js'
 
 import { hasLocalizeStatusEnabled } from '../../utilities/getVersionsConfig.js'
 
+const lastWrites = new Map<string, Promise<unknown>>()
+
+/**
+ * Saving merges the change into the newest version. Two languages of one document due in the same
+ * run would both merge into the version from before the run, and the later save would undo the
+ * earlier one. So writes to the same document wait for each other within this process.
+ */
+const writeInTurn = async <T>({
+  key,
+  write,
+}: {
+  key: string
+  write: () => Promise<T>
+}): Promise<T> => {
+  const previous = lastWrites.get(key) ?? Promise.resolve()
+  // A failed write must not stop the next one.
+  const current = previous.then(write, write)
+  lastWrites.set(key, current)
+
+  try {
+    return await current
+  } finally {
+    if (lastWrites.get(key) === current) {
+      lastWrites.delete(key)
+    }
+  }
+}
+
 type Args = {
   authCollectionSlugs: string[]
   collections: string[]
@@ -53,23 +81,27 @@ export const getSchedulePublishTask = ({
           'text'
         const id = idType === 'number' ? Number(input.doc.value) : input.doc.value
 
-        await req.payload.update({
-          id,
-          collection: collectionSlug,
-          data: {
-            _status,
-          },
-          depth: 0,
-          locale: input.locale,
-          overrideAccess: user === null,
-          publishAllLocales: _status === 'published' && isAllLocales,
-          req,
-          // `_status: 'draft'` alone withdraws only the default locale when each locale has its own.
-          unpublishAllLocales:
-            _status === 'draft' &&
-            isAllLocales &&
-            hasLocalizeStatusEnabled(req.payload.collections[collectionSlug]!.config),
-          user,
+        await writeInTurn({
+          key: `collection:${collectionSlug}:${id}`,
+          write: () =>
+            req.payload.update({
+              id,
+              collection: collectionSlug,
+              data: {
+                _status,
+              },
+              depth: 0,
+              locale: input.locale,
+              overrideAccess: user === null,
+              publishAllLocales: _status === 'published' && isAllLocales,
+              req,
+              // `_status: 'draft'` alone withdraws only the default locale when each locale has its own.
+              unpublishAllLocales:
+                _status === 'draft' &&
+                isAllLocales &&
+                hasLocalizeStatusEnabled(req.payload.collections[collectionSlug]!.config),
+              user,
+            }),
         })
       }
 
@@ -77,19 +109,23 @@ export const getSchedulePublishTask = ({
         const globalSlug = input.global
         const globalConfig = req.payload.globals.config.find(({ slug }) => slug === globalSlug)
 
-        await req.payload.updateGlobal({
-          slug: globalSlug,
-          data: {
-            _status,
-          },
-          depth: 0,
-          locale: input.locale,
-          overrideAccess: user === null,
-          publishAllLocales: _status === 'published' && isAllLocales,
-          req,
-          unpublishAllLocales:
-            _status === 'draft' && isAllLocales && hasLocalizeStatusEnabled(globalConfig!),
-          user,
+        await writeInTurn({
+          key: `global:${globalSlug}`,
+          write: () =>
+            req.payload.updateGlobal({
+              slug: globalSlug,
+              data: {
+                _status,
+              },
+              depth: 0,
+              locale: input.locale,
+              overrideAccess: user === null,
+              publishAllLocales: _status === 'published' && isAllLocales,
+              req,
+              unpublishAllLocales:
+                _status === 'draft' && isAllLocales && hasLocalizeStatusEnabled(globalConfig!),
+              user,
+            }),
         })
       }
 

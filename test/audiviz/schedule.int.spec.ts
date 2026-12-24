@@ -73,6 +73,54 @@ test.suite('AudiViz scheduled publishing', { config: './config.ts' }, () => {
     })
   })
 
+  test('should publish languages scheduled for the same minute in one run', async ({ payload }) => {
+    const first = await createArticle({ slug: 'impreuna', _status: 'draft', payload })
+    const second = await createArticle({ slug: 'separat', _status: 'draft', payload })
+    const waitUntil = new Date(Date.now() - 1000)
+
+    for (const [id, locale] of [
+      [first, 'ro'],
+      [first, 'ru'],
+      [second, 'ru'],
+    ] as const) {
+      await payload.jobs.queue({
+        input: { type: 'publish', doc: { relationTo: newsSlug, value: String(id) }, locale },
+        overrideAccess: true,
+        task: 'schedulePublish',
+        waitUntil,
+      })
+    }
+    await payload.jobs.run({ overrideAccess: true, silent: true })
+
+    // The live document and the newest version, which is what the admin opens.
+    for (const draft of [false, true]) {
+      expect(
+        await payload.findByID({
+          id: first,
+          collection: newsSlug,
+          draft,
+          locale: 'all',
+          overrideAccess: true,
+        }),
+      ).toMatchObject({
+        _status: { ro: 'published', ru: 'published' },
+        title: { ro: 'impreuna ro', ru: 'impreuna ru' },
+      })
+    }
+    expect(
+      await payload.findByID({
+        id: second,
+        collection: newsSlug,
+        draft: true,
+        locale: 'all',
+        overrideAccess: true,
+      }),
+    ).toMatchObject({
+      _status: { ro: 'draft', ru: 'published' },
+      title: { ro: 'separat ro', ru: 'separat ru' },
+    })
+  })
+
   test('should withdraw every locale when none is named', async ({ payload }) => {
     const id = await createArticle({ slug: 'toate', _status: 'published', payload })
 
