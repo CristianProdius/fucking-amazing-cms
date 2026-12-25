@@ -1122,3 +1122,199 @@ describe('clearing non-localized rows', () => {
     },
   )
 })
+
+describe('matching rows of a shared layout when publishing one locale', () => {
+  // Sanitized arrays and blocks always contain an `id` field.
+  const idField: Field = { name: 'id', type: 'text' }
+  const titleField: Field = { name: 'title', type: 'text', localized: true }
+  const itemsField: Field = { name: 'items', type: 'array', fields: [titleField, idField] }
+
+  const blocksFields: Field[] = [
+    {
+      name: 'rows',
+      type: 'blocks',
+      blocks: [
+        { slug: 'card', fields: [titleField, itemsField, idField] },
+        { slug: 'quote', fields: [titleField, { name: 'author', type: 'text' }, idField] },
+      ],
+    },
+  ]
+  const arrayFields: Field[] = [{ name: 'rows', type: 'array', fields: [titleField, idField] }]
+
+  const publishRo = ({
+    fields,
+    incoming,
+    published,
+  }: {
+    fields: Field[]
+    incoming: unknown
+    published: unknown
+  }) =>
+    mergeLocalizedData({
+      configBlockReferences: [],
+      dataWithLocales: { rows: incoming },
+      docWithLocales: { rows: published },
+      fields,
+      localesToPreserve: ['ro', 'ru'],
+      localesToUpdate: ['ro'],
+    }).rows
+
+  describe.each([
+    { type: 'blocks', fields: blocksFields, meta: { blockType: 'card' } },
+    { type: 'array', fields: arrayFields, meta: {} },
+  ])('$type', ({ fields, meta }) => {
+    const published = [
+      { ...meta, id: 'A', title: { ro: 'A ro', ru: 'A ru' } },
+      { ...meta, id: 'B', title: { ro: 'B ro', ru: 'B ru' } },
+    ]
+
+    it('should keep the other locales with their row when rows are reordered', () => {
+      const rows = publishRo({
+        fields,
+        incoming: [
+          { ...meta, id: 'B', title: { ro: 'B ro new' } },
+          { ...meta, id: 'A', title: { ro: 'A ro new' } },
+        ],
+        published,
+      })
+
+      expect(rows).toMatchObject([
+        { id: 'B', title: { ro: 'B ro new', ru: 'B ru' } },
+        { id: 'A', title: { ro: 'A ro new', ru: 'A ru' } },
+      ])
+    })
+
+    it('should not give a row inserted first the other locales of the old first row', () => {
+      const rows = publishRo({
+        fields,
+        incoming: [
+          { ...meta, id: 'NEW', title: { ro: 'New ro' } },
+          { ...meta, id: 'A', title: { ro: 'A ro' } },
+          { ...meta, id: 'B', title: { ro: 'B ro' } },
+        ],
+        published,
+      })
+
+      expect(rows.map(({ id, title }: any) => ({ id, title }))).toEqual([
+        { id: 'NEW', title: { ro: 'New ro' } },
+        { id: 'A', title: { ro: 'A ro', ru: 'A ru' } },
+        { id: 'B', title: { ro: 'B ro', ru: 'B ru' } },
+      ])
+    })
+
+    it('should drop the other locales of a deleted row', () => {
+      const rows = publishRo({
+        fields,
+        incoming: [{ ...meta, id: 'B', title: { ro: 'B ro' } }],
+        published,
+      })
+
+      expect(rows.map(({ id, title }: any) => ({ id, title }))).toEqual([
+        { id: 'B', title: { ro: 'B ro', ru: 'B ru' } },
+      ])
+    })
+
+    it.each(['incoming', 'published', 'both'])(
+      'should match by position when ids are missing (%s)',
+      (missing) => {
+        const withoutIds = (rows: Record<string, unknown>[]) =>
+          rows.map(({ id: _id, ...row }) => row)
+        const incoming = [
+          { ...meta, id: 'A', title: { ro: 'A ro new' } },
+          { ...meta, id: 'B', title: { ro: 'B ro new' } },
+        ]
+
+        const rows = publishRo({
+          fields,
+          incoming: missing === 'published' ? incoming : withoutIds(incoming),
+          published: missing === 'incoming' ? published : withoutIds(published),
+        })
+
+        expect(rows.map(({ title }: any) => title)).toEqual([
+          { ro: 'A ro new', ru: 'A ru' },
+          { ro: 'B ro new', ru: 'B ru' },
+        ])
+      },
+    )
+  })
+
+  it('should match nested array rows inside reordered blocks', () => {
+    const rows = publishRo({
+      fields: blocksFields,
+      incoming: [
+        { id: 'B', blockType: 'card', items: [{ id: 'b1', title: { ro: 'b1 ro' } }] },
+        {
+          id: 'A',
+          blockType: 'card',
+          items: [
+            { id: 'a2', title: { ro: 'a2 ro' } },
+            { id: 'a3', title: { ro: 'a3 ro' } },
+            { id: 'a1', title: { ro: 'a1 ro' } },
+          ],
+        },
+      ],
+      published: [
+        {
+          id: 'A',
+          blockType: 'card',
+          items: [
+            { id: 'a1', title: { ro: 'a1 ro', ru: 'a1 ru' } },
+            { id: 'a2', title: { ro: 'a2 ro', ru: 'a2 ru' } },
+          ],
+        },
+        { id: 'B', blockType: 'card', items: [{ id: 'b1', title: { ro: 'b1 ro', ru: 'b1 ru' } }] },
+      ],
+    })
+
+    expect(rows.map(({ items }: any) => items)).toEqual([
+      [{ id: 'b1', title: { ro: 'b1 ro', ru: 'b1 ru' } }],
+      [
+        { id: 'a2', title: { ro: 'a2 ro', ru: 'a2 ru' } },
+        { id: 'a3', title: { ro: 'a3 ro' } },
+        { id: 'a1', title: { ro: 'a1 ro', ru: 'a1 ru' } },
+      ],
+    ])
+  })
+
+  it('should not carry data over to a block of another type', () => {
+    const rows = publishRo({
+      fields: blocksFields,
+      incoming: [{ id: 'A', blockType: 'card', title: { ro: 'Card ro' } }],
+      published: [
+        { id: 'A', author: 'Someone', blockType: 'quote', title: { ro: 'Q ro', ru: 'Q ru' } },
+      ],
+    })
+
+    expect(rows[0].title).toEqual({ ro: 'Card ro' })
+    expect(rows[0]).not.toHaveProperty('author')
+  })
+
+  it('should replace only the published locale of a fully localized array', () => {
+    const rows = publishRo({
+      fields: [
+        {
+          name: 'rows',
+          type: 'array',
+          fields: [{ name: 'title', type: 'text' }, idField],
+          localized: true,
+        },
+      ],
+      incoming: {
+        ro: [
+          { id: 'B', title: 'B ro' },
+          { id: 'A', title: 'A ro' },
+        ],
+        ru: [{ id: 'X', title: 'Unpublished ru' }],
+      },
+      published: { ro: [{ id: 'A', title: 'Old ro' }], ru: [{ id: 'C', title: 'C ru' }] },
+    })
+
+    expect(rows).toEqual({
+      ro: [
+        { id: 'B', title: 'B ro' },
+        { id: 'A', title: 'A ro' },
+      ],
+      ru: [{ id: 'C', title: 'C ru' }],
+    })
+  })
+})

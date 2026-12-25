@@ -54,6 +54,45 @@ function filterPreservedData(
   return out
 }
 
+/**
+ * Finds the existing row that an incoming row of a non-localized array or blocks field continues.
+ * Rows are matched by `id`, so that localized values stay with their row when rows are reordered,
+ * inserted or deleted. Position is used only when one of the two rows has no `id`.
+ * Returns an empty object for new rows, and for blocks whose `blockType` changed.
+ */
+function getExistingRow({
+  existingRows,
+  incomingRow,
+  index,
+}: {
+  existingRows: unknown
+  incomingRow: JsonObject
+  index: number
+}): JsonObject {
+  if (!Array.isArray(existingRows)) {
+    return {}
+  }
+
+  const rowAtIndex: JsonObject | null | undefined = existingRows[index]
+  let existingRow = rowAtIndex
+
+  if (hasID(incomingRow)) {
+    existingRow =
+      existingRows.find((row) => hasID(row) && row.id === incomingRow.id) ??
+      (hasID(rowAtIndex) ? undefined : rowAtIndex)
+  }
+
+  if (!existingRow || (existingRow.blockType && incomingRow.blockType !== existingRow.blockType)) {
+    return {}
+  }
+
+  return existingRow
+}
+
+function hasID(row: JsonObject | null | undefined): row is JsonObject {
+  return row?.id !== undefined && row?.id !== null && row?.id !== ''
+}
+
 type MergeLocalizedDataArgs = {
   configBlockReferences: SanitizedConfig['blocks']
   dataWithLocales: JsonObject
@@ -77,6 +116,7 @@ type MergeLocalizedDataArgs = {
  * For localized fields, merges only the specified locales while preserving others
  * (or only `localesToPreserve` if supplied).
  * For non-localized fields, uses incoming values while preserving existing values when omitted.
+ * Rows of non-localized arrays and blocks are matched by `id`, or by position when an `id` is missing.
  * Returns a new object without mutating the original.
  */
 export function mergeLocalizedData({
@@ -131,12 +171,14 @@ export function mergeLocalizedData({
             } else if (Array.isArray(newValue)) {
               // Non-localized array - still process children for any localized fields
               result[field.name] = newValue.map((newItem: JsonObject, index: number) => {
-                const existingItem = existingValue?.[index] || {}
-
                 return mergeLocalizedData({
                   configBlockReferences,
                   dataWithLocales: newItem,
-                  docWithLocales: existingItem,
+                  docWithLocales: getExistingRow({
+                    existingRows: existingValue,
+                    incomingRow: newItem,
+                    index,
+                  }),
                   fields: field.fields,
                   localesToPreserve,
                   localesToUpdate,
@@ -184,15 +226,14 @@ export function mergeLocalizedData({
                     : blockOrSlug
 
                 if (block) {
-                  const blockData =
-                    Array.isArray(existingValue) && existingValue[index]
-                      ? (existingValue[index] as JsonObject)
-                      : {}
-
                   const merged = mergeLocalizedData({
                     configBlockReferences,
                     dataWithLocales: newBlockData,
-                    docWithLocales: blockData,
+                    docWithLocales: getExistingRow({
+                      existingRows: existingValue,
+                      incomingRow: newBlockData,
+                      index,
+                    }),
                     fields: block?.fields || [],
                     localesToPreserve,
                     localesToUpdate,

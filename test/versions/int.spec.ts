@@ -7548,6 +7548,65 @@ test.suite('Versions', { config: './config.ts', resetBetweenTests: false }, () =
         expect(found.blocks[0].blockType).toBe('block')
         expect(found.blocks[0].id).toBeDefined()
       })
+
+      test('should keep other locales with their block when one locale publishes a new block order', async ({
+        payload,
+      }) => {
+        const doc = await payload.create({
+          collection: localizedCollectionSlug,
+          data: {
+            _status: 'published',
+            blocks: [
+              { blockText: 'A en', blockType: 'localizedTextBlock' },
+              { blockText: 'B en', blockType: 'localizedTextBlock' },
+              { blockText: 'C en', blockType: 'localizedTextBlock' },
+            ],
+          },
+          locale: 'en',
+          overrideAccess: true,
+        })
+        const [a, b, c] = doc.blocks!
+
+        await payload.update({
+          id: doc.id,
+          collection: localizedCollectionSlug,
+          data: {
+            _status: 'published',
+            blocks: [
+              { ...a!, blockText: 'A es' },
+              { ...b!, blockText: 'B es' },
+              { ...c!, blockText: 'C es' },
+            ],
+          },
+          locale: 'es',
+          overrideAccess: true,
+        })
+
+        // Insert a block first, swap A and B, delete C, and publish English only.
+        await payload.update({
+          id: doc.id,
+          collection: localizedCollectionSlug,
+          data: {
+            _status: 'published',
+            blocks: [{ blockText: 'New en', blockType: 'localizedTextBlock' }, b!, a!],
+          },
+          locale: 'en',
+          overrideAccess: true,
+        })
+
+        const published = await payload.findByID({
+          id: doc.id,
+          collection: localizedCollectionSlug,
+          locale: 'all',
+          overrideAccess: true,
+        })
+
+        expect(published.blocks!.map((block: any) => block.blockText)).toEqual([
+          { en: 'New en' },
+          { en: 'B en', es: 'B es' },
+          { en: 'A en', es: 'A es' },
+        ])
+      })
     })
 
     test.describe('Globals', () => {
