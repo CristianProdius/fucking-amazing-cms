@@ -28,6 +28,10 @@ export const getRequestLanguage = ({
     return languageFromCookie
   }
 
+  if (config.i18n.useBrowserLanguage === false) {
+    return config.i18n.fallbackLanguage
+  }
+
   const languageFromHeader = headers.get('Accept-Language')
     ? extractHeaderLanguage(headers.get('Accept-Language')!)
     : undefined

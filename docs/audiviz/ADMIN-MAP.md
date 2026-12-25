@@ -81,10 +81,10 @@ The "needs attention" widgets are all possible from config, with the `card` clas
 
 ## Locale switcher
 
-| Surface                   | Rendered by                                                                     | Config                                                                      | Needs the fork for                                                                          |
-| ------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| Content language switcher | `elements/Localizer/index.tsx`, placed by `elements/AppHeader/index.tsx`        | Locale labels only. `admin.components.actions` can add something next to it | Any change to the switcher, such as completeness per locale or the label "Content language" |
-| Admin language            | `views/Account/Settings/LanguageSelector.tsx`, `elements/UserMenu/LanguageMenu` | `i18n.supportedLanguages`, `i18n.fallbackLanguage`                          | Nothing                                                                                     |
+| Surface                   | Rendered by                                                                     | Config                                                                        | Needs the fork for                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
+| Content language switcher | `elements/Localizer/index.tsx`, placed by `elements/AppHeader/index.tsx`        | Locale labels only. `admin.components.actions` can add something next to it   | Any change to the switcher, such as completeness per locale or the label "Content language" |
+| Admin language            | `views/Account/Settings/LanguageSelector.tsx`, `elements/UserMenu/LanguageMenu` | `i18n.supportedLanguages`, `i18n.fallbackLanguage`, `i18n.useBrowserLanguage` | Nothing                                                                                     |
 
 ## Uploads and media
 
@@ -131,6 +131,12 @@ Everything else should start as config in the AudiViz CMS.
 | Empty tables         | Strings `general:nothingHereYet` and `general:nothingHereYetDescription`                                                                            | `elements/RelationshipTable`, `views/HierarchyList/HierarchyTable`                                         |
 | Draft state          | `custom: { ignoreForLocalizedStatus: true }` on a shared field: a change to it leaves other languages alone. Built into `createdBy` and `updatedBy` | `packages/payload/src/versions/drafts/hasNonLocalizedDataChanged.ts`                                       |
 | Scheduled publishing | None: jobs due together each get their own request (language, user), and writes to the same document wait for each other within one process         | `packages/payload/src/queues/operations/runJobs/index.ts`, `packages/payload/src/versions/schedule/job.ts` |
+
+## Added by the fork after release .7
+
+| Surface                | Option                                                                                                                                                                                                                                                        | Code                                                                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Default admin language | `i18n.useBrowserLanguage: false` ignores the browser's `Accept-Language`: everyone starts in `i18n.fallbackLanguage` until they choose a language, which is kept in the `<cookiePrefix>-lng` cookie. Applies to API messages too. Default `true`, as upstream | `packages/payload/src/utilities/getRequestLanguage.ts`, `packages/payload/src/config/sanitize.ts`, `packages/translations/src/types.ts`, `utilities/getRequestLanguage.ts` |
 
 ## Known upstream test failures
 

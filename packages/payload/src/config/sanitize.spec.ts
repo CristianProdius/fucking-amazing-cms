@@ -144,6 +144,16 @@ describe('sanitizeConfig', () => {
     })
   })
 
+  it('should default useBrowserLanguage to true and keep an explicit false', () => {
+    const withoutI18n = sanitizeConfig({ ...configDefaults })
+    const withoutOption = sanitizeConfig({ ...configDefaults, i18n: { fallbackLanguage: 'en' } })
+    const disabled = sanitizeConfig({ ...configDefaults, i18n: { useBrowserLanguage: false } })
+
+    expect(withoutI18n.i18n.useBrowserLanguage).toBe(true)
+    expect(withoutOption.i18n.useBrowserLanguage).toBe(true)
+    expect(disabled.i18n.useBrowserLanguage).toBe(false)
+  })
+
   it('should throw for unsupported password hash iterations', () => {
     expect(() =>
       sanitizeConfig({

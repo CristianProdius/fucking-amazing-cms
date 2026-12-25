@@ -165,6 +165,17 @@ export type I18nOptions<TTranslations = DefaultTranslationsObject> = {
   translations?: Partial<{
     [key in AcceptedLanguages]?: Language<TTranslations>['translations']
   }>
+  /**
+   * Whether a request without a language cookie may take its language from the browser, through the
+   * `Accept-Language` header.
+   *
+   * Set to `false` to start everyone in `fallbackLanguage` until they choose a language in the admin.
+   * This also applies to API requests, so clients that send `Accept-Language` without the cookie get
+   * messages in `fallbackLanguage`.
+   *
+   * @default true
+   */
+  useBrowserLanguage?: boolean
 }
 
 export type InitTFunction<

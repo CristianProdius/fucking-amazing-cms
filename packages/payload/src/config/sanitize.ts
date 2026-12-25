@@ -382,6 +382,7 @@ export const sanitizeConfig = (incomingConfig: Config): SanitizedConfig => {
       en,
     },
     translations: {},
+    useBrowserLanguage: incomingConfig?.i18n?.useBrowserLanguage ?? true,
   }
 
   if (incomingConfig?.i18n) {
