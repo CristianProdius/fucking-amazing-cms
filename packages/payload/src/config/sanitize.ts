@@ -4,11 +4,13 @@ import { en } from '@payloadcms/translations/languages/en'
 
 import type { RichTextSanitizer } from '../fields/config/sanitize.js'
 import type { OrderableJoinInfo } from '../fields/config/sanitizeJoinField.js'
+import type { Field } from '../fields/config/types.js'
 import type { CollectionSlug, GlobalSlug, SanitizedCollectionConfig } from '../index.js'
 import type { SanitizedJobsConfig } from '../queues/config/types/index.js'
 import type {
   Config,
   DashboardConfig,
+  Locale,
   LocalizationConfigWithLabels,
   LocalizationConfigWithNoLabels,
   SanitizedConfig,
@@ -253,6 +255,88 @@ const addDefaultDashboardWidgets = ({
       validRelationships,
     }),
     label: ({ t }) => t('dashboard:widgetRecentsAndPinned'),
+    minWidth: 'small',
+  })
+
+  // Collections hidden via a function are kept since they may still be visible for some users.
+  const statsCollectionOptions = (config.collections ?? [])
+    .filter((collection) => collection.admin?.hidden !== true)
+    .map((collection) => ({
+      label: collection.labels?.plural || collection.slug,
+      value: collection.slug,
+    }))
+  const statsLocaleOptions = (config.localization ? config.localization.locales : []).map(
+    (locale: Locale | string) =>
+      typeof locale === 'string'
+        ? { label: locale, value: locale }
+        : { label: locale.label, value: locale.code },
+  )
+  const statsFields: NonNullable<Widget['fields']> = [
+    {
+      name: 'counters',
+      type: 'array',
+      fields: [
+        {
+          // `QueryPresetsWhereField` reads the collection from a sibling with this name.
+          name: 'relatedCollection',
+          type: 'select',
+          label: ({ t }) => t('general:collection'),
+          options: statsCollectionOptions,
+          required: true,
+        },
+        {
+          name: 'label',
+          type: 'text',
+          label: ({ t }) => t('dashboard:widgetTitleLabel'),
+        },
+        {
+          name: 'where',
+          type: 'json',
+          admin: {
+            components: {
+              Field: '@payloadcms/ui#QueryPresetsWhereField',
+            },
+          },
+          label: ({ t }) => t('general:filters'),
+        },
+        {
+          name: 'days',
+          type: 'number',
+          label: ({ t }) => t('dashboard:widgetCounterDaysLabel'),
+          min: 1,
+        },
+        ...(statsLocaleOptions.length > 0
+          ? [
+              {
+                name: 'locale',
+                type: 'select',
+                label: ({ t }) => t('dashboard:widgetCounterLocaleLabel'),
+                options: statsLocaleOptions,
+              } satisfies Field,
+            ]
+          : []),
+        {
+          name: 'link',
+          type: 'checkbox',
+          defaultValue: true,
+          label: ({ t }) => t('dashboard:widgetCounterLinkLabel'),
+        },
+      ],
+      label: ({ t }) => t('dashboard:widgetCountersLabel'),
+    },
+  ]
+  dashboard.widgets.push({
+    slug: 'stats',
+    Component: '@payloadcms/ui/rsc#StatsWidget',
+    fields: sanitizeFields({
+      config: config as unknown as Config,
+      existingFieldNames: new Set(),
+      fields: statsFields,
+      parentIsLocalized: false,
+      richTextSanitizers,
+      validRelationships,
+    }),
+    label: ({ t }) => t('dashboard:widgetStats'),
     minWidth: 'small',
   })
   if (uploadCollections.length > 0) {
