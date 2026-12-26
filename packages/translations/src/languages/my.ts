@@ -145,6 +145,7 @@ export const myTranslations: DefaultTranslationsObject = {
     widgetNoCounters: 'No counters to show',
     widgetNonSortableSortField: 'အမျိုးအစား "{{collection}}" တွင် Sort field "{{field}}" ကို စီခန့်နိုင်မှုမရှိပါ။',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{totalPages}} အနက် {{currentPage}}',
     widgetPagination: 'စာရွက်စာတမ်း စာမျက်နှာများ',
     widgetPinned: 'ပင်ထည့်ပြီး',

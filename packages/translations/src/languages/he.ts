@@ -144,6 +144,7 @@ export const heTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'שדה המיון "{{field}}" אינו ניתן למיון ב-Collection "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} מתוך {{totalPages}}',
     widgetPagination: 'דפדוף בין עמודי מסמכים',
     widgetPinned: 'מוצמדים',

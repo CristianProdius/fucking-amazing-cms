@@ -152,6 +152,7 @@ export const deTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Das Sortierfeld "{{field}}" ist in der Collection "{{collection}}" nicht sortierbar.',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} von {{totalPages}}',
     widgetPagination: 'Dokumentseiten',
     widgetPinned: 'Angeheftet',

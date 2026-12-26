@@ -140,6 +140,7 @@ export const zhTwTranslations: DefaultTranslationsObject = {
     widgetNoCounters: 'No counters to show',
     widgetNonSortableSortField: '排序欄位「{{field}}」在 Collection「{{collection}}」上不可排序。',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '第 {{currentPage}} 頁，共 {{totalPages}} 頁',
     widgetPagination: '文件分頁',
     widgetPinned: '已釘選',

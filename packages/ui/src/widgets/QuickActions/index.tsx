@@ -78,6 +78,9 @@ export function QuickActionsWidget({
                           {action.description}
                         </span>
                       ) : null}
+                      {action.kind === 'url' ? (
+                        <span className="sr-only"> {i18n.t('dashboard:widgetOpensInNewTab')}</span>
+                      ) : null}
                     </span>
                   </a>
                 </li>

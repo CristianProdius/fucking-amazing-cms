@@ -149,6 +149,7 @@ export const azTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Sıralama sahəsi "{{field}}" "{{collection}}" kolleksiyasında sıralana bilmir.',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} / {{totalPages}}',
     widgetPagination: 'Sənədlərin səhifələnməsi',
     widgetPinned: 'Sabitlənmiş',

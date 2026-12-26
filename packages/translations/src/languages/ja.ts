@@ -150,6 +150,7 @@ export const jaTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'コレクション「{{collection}}」でソートフィールド「{{field}}」はソートできません。',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{totalPages}} ページ中 {{currentPage}} ページ',
     widgetPagination: 'ドキュメントのページ切り替え',
     widgetPinned: 'ピン留め済み',

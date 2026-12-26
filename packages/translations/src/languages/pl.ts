@@ -149,6 +149,7 @@ export const plTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Pole sortujące "{{field}}" nie jest sortowalne w kolekcji "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} z {{totalPages}}',
     widgetPagination: 'Paginacja dokumentów',
     widgetPinned: 'Przypięte',

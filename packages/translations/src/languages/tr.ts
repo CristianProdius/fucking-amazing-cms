@@ -151,6 +151,7 @@ export const trTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       '"{{field}}" sıralama alanı, "{{collection}}" koleksiyonu üzerinde sıralanabilir değildir.',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} / {{totalPages}}',
     widgetPagination: 'Belge sayfalama',
     widgetPinned: 'Sabitlendi',

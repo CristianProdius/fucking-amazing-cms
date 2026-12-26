@@ -151,6 +151,7 @@ export const roTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Câmpul de sortare "{{field}}" nu poate fi sortat în colecția "{{collection}}".',
     widgetNothingToPublish: 'Nimic de publicat',
+    widgetOpensInNewTab: 'Se deschide într-o filă nouă',
     widgetPageCount: '{{currentPage}} din {{totalPages}}',
     widgetPagination: 'Paginarea documentelor',
     widgetPinned: 'Fixate',

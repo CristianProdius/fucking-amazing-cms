@@ -147,6 +147,7 @@ export const lvTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Kārtot lauku "{{field}}" kolekcijā "{{collection}}" nav iespējams.',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} no {{totalPages}}',
     widgetPagination: 'Dokumentu lapošana',
     widgetPinned: 'Piespraustie',

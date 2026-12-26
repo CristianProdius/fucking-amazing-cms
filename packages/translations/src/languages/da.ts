@@ -147,6 +147,7 @@ export const daTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Sorteringsfeltet "{{field}}" kan ikke sorteres i Collection "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} af {{totalPages}}',
     widgetPagination: 'Sideinddeling af dokumenter',
     widgetPinned: 'Fastgjort',

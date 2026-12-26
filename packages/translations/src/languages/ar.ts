@@ -148,6 +148,7 @@ export const arTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'حقل الفرز "{{field}}" غير قابل للفرز في Collection "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} من {{totalPages}}',
     widgetPagination: 'التنقل بين صفحات المستندات',
     widgetPinned: 'مثبت',

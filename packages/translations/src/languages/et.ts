@@ -147,6 +147,7 @@ export const etTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Sortimisväli "{{field}}" ei ole kogu "{{collection}}" puhul sorditav.',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} / {{totalPages}}',
     widgetPagination: 'Dokumentide leheküljed',
     widgetPinned: 'Kinnitatud',

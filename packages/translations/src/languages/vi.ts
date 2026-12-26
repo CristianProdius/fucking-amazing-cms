@@ -150,6 +150,7 @@ export const viTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Trường sắp xếp "{{field}}" không thể sắp xếp được trên Collection "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} trên {{totalPages}}',
     widgetPagination: 'Phân trang tài liệu',
     widgetPinned: 'Đã ghim',

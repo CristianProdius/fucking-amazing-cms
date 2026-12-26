@@ -148,6 +148,7 @@ export const ukTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Поле сортування «{{field}}» не можна сортувати в колекції «{{collection}}».',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} з {{totalPages}}',
     widgetPagination: 'Пагінація документів',
     widgetPinned: 'Закріплено',

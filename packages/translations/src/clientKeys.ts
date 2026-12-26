@@ -75,6 +75,7 @@ export const clientTranslationKeys = createClientTranslationKeys([
   'commandPalette:placeholder',
   'commandPalette:title',
 
+  'dashboard:widgetOpensInNewTab',
   'dashboard:widgetStats',
   'dashboard:widgetSeeAll',
   'dashboard:widgetQuickActions',

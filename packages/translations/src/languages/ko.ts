@@ -147,6 +147,7 @@ export const koTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       '정렬 필드 "{{field}}"는 컬렉션 "{{collection}}"에서 정렬할 수 없습니다.',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{totalPages}}페이지 중 {{currentPage}}페이지',
     widgetPagination: '문서 페이지 이동',
     widgetPinned: '고정됨',

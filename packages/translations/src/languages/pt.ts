@@ -150,6 +150,7 @@ export const ptTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'O campo de ordenação "{{field}}" não pode ser ordenado na Collection "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} de {{totalPages}}',
     widgetPagination: 'Paginação de documentos',
     widgetPinned: 'Fixados',

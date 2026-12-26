@@ -148,6 +148,7 @@ export const hyTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Դասակարգման դաշտը "{{field}}" հնարավոր չէ դասակարգել հավաքածուում "{{collection}}":',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} / {{totalPages}}',
     widgetPagination: 'Փաստաթղթերի էջավորում',
     widgetPinned: 'Ամրագրված',
