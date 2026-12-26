@@ -46,6 +46,22 @@ export { CollectionQuerySortField } from '../../widgets/CollectionQuery/SortFiel
 export { CollectionFilter } from '../../widgets/shared/CollectionFilter/index.js'
 export { UploadDropzoneCollectionsField } from '../../widgets/UploadDropzone/CollectionsField/index.js'
 export { UploadDropzoneWidgetClient } from '../../widgets/UploadDropzone/index.client.js'
+export {
+  WidgetCard,
+  WidgetChips,
+  WidgetEmpty,
+  WidgetError,
+  WidgetLinks,
+  WidgetList,
+  WidgetSection,
+} from '../../widgets/WidgetCard/index.js'
+export type {
+  ChipTone,
+  WidgetCardAction,
+  WidgetChip,
+  WidgetLink,
+  WidgetListItem,
+} from '../../widgets/WidgetCard/index.js'
 export { QueryPresetsHeading } from '../../elements/QueryPresets/fields/Heading/index.js'
 
 // elements
