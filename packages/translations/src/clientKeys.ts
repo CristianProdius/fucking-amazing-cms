@@ -75,6 +75,11 @@ export const clientTranslationKeys = createClientTranslationKeys([
   'commandPalette:placeholder',
   'commandPalette:title',
 
+  'dashboard:widgetCounterDirectionPast',
+  'dashboard:widgetCounterDirectionLabel',
+  'dashboard:widgetCounterDirectionFuture',
+  'dashboard:widgetCounterDateFieldLabel',
+  'dashboard:widgetCounterDateFieldDescription',
   'dashboard:widgetOpensInNewTab',
   'dashboard:widgetStats',
   'dashboard:widgetSeeAll',

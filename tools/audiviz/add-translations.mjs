@@ -84,10 +84,35 @@ const strings = {
     ro: 'Pe colecții',
     ru: 'По коллекциям',
   },
+  'dashboard:widgetCounterDateFieldDescription': {
+    en: 'Defaults to the creation date.',
+    ro: 'Implicit, data creării.',
+    ru: 'По умолчанию дата создания.',
+  },
+  'dashboard:widgetCounterDateFieldLabel': {
+    en: 'Date field',
+    ro: 'Câmp de dată',
+    ru: 'Поле даты',
+  },
   'dashboard:widgetCounterDaysLabel': {
     en: 'Only the last … days',
     ro: 'Doar ultimele … zile',
     ru: 'Только последние … дней',
+  },
+  'dashboard:widgetCounterDirectionFuture': {
+    en: 'From today on',
+    ro: 'De astăzi înainte',
+    ru: 'Начиная с сегодня',
+  },
+  'dashboard:widgetCounterDirectionLabel': {
+    en: 'Direction',
+    ro: 'Direcție',
+    ru: 'Направление',
+  },
+  'dashboard:widgetCounterDirectionPast': {
+    en: 'In the past',
+    ro: 'În trecut',
+    ru: 'В прошлом',
   },
   'dashboard:widgetCounterLinkLabel': {
     en: 'Link the number to the list',

@@ -1250,6 +1250,8 @@ export interface StatsWidget {
             | boolean
             | null;
           days?: number | null;
+          dateField?: string | null;
+          direction?: ('past' | 'future') | null;
           locale?: ('ro' | 'ru' | 'en') | null;
           link?: boolean | null;
           id?: string | null;
