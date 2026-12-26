@@ -1,0 +1,16 @@
+@layer payload-default {
+  /* In a narrow card a long editor name is cut, not the title or the date. */
+  .drafts-widget .widget-card__row-meta {
+    flex: 0 1 auto;
+    max-width: 50%;
+  }
+
+  .drafts-widget__editor {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .drafts-widget__date {
+    flex: 0 0 auto;
+  }
+}
