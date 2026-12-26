@@ -305,6 +305,24 @@ const addDefaultDashboardWidgets = ({
           label: ({ t }) => t('dashboard:widgetCounterDaysLabel'),
           min: 1,
         },
+        {
+          name: 'dateField',
+          type: 'text',
+          admin: {
+            description: ({ t }) => t('dashboard:widgetCounterDateFieldDescription'),
+          },
+          label: ({ t }) => t('dashboard:widgetCounterDateFieldLabel'),
+        },
+        {
+          name: 'direction',
+          type: 'select',
+          defaultValue: 'past',
+          label: ({ t }) => t('dashboard:widgetCounterDirectionLabel'),
+          options: [
+            { label: ({ t }) => t('dashboard:widgetCounterDirectionPast'), value: 'past' },
+            { label: ({ t }) => t('dashboard:widgetCounterDirectionFuture'), value: 'future' },
+          ],
+        },
         ...(statsLocaleOptions.length > 0
           ? [
               {

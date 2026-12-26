@@ -6,6 +6,7 @@ import React from 'react'
 import type { ConfiguredCounter } from './buildCounter.js'
 
 import { getVisibleEntities } from '../../utilities/getVisibleEntities.js'
+import { getCollectionFieldPaths } from '../CollectionQuery/getCollectionFieldPaths.js'
 import { WidgetCard, WidgetEmpty } from '../WidgetCard/index.js'
 import './index.css'
 import { buildCounterQuery, listURL } from './buildCounter.js'
@@ -42,13 +43,34 @@ export async function StatsWidget({
 
   const counters: Counter[] = await Promise.all(
     configured.map(async (counter, index): Promise<Counter> => {
-      const { days, label: customLabel, link, locale, relatedCollection } = counter
+      const {
+        dateField,
+        days,
+        direction,
+        label: customLabel,
+        link,
+        locale,
+        relatedCollection,
+      } = counter
       const collection = payload.collections[relatedCollection].config
-      const where = buildCounterQuery({ days, where: counter.where })
       const label = customLabel || getTranslation(collection.labels.plural, i18n)
       const key = `${relatedCollection}-${index}`
 
       try {
+        if (
+          dateField &&
+          !getCollectionFieldPaths(collection.fields).filterableFieldPaths.has(dateField)
+        ) {
+          throw new Error(`Unknown date field "${dateField}"`)
+        }
+
+        const where = buildCounterQuery({
+          dateField,
+          days,
+          direction,
+          timeZone: payload.config.admin.timezones?.defaultTimezone || 'UTC',
+          where: counter.where,
+        })
         const { totalDocs } = await payload.count({
           collection: relatedCollection,
           // Without a language of its own, the counter uses the one the list view would open in.
