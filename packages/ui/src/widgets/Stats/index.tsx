@@ -90,7 +90,13 @@ export async function StatsWidget({
                   className="stats-widget__value"
                   title={value === null ? i18n.t('dashboard:widgetQueryError') : undefined}
                 >
-                  {value === null ? '–' : numberFormat.format(value)}
+                  {value === null ? (
+                    <React.Fragment>
+                      –<span className="sr-only"> {i18n.t('dashboard:widgetQueryError')}</span>
+                    </React.Fragment>
+                  ) : (
+                    numberFormat.format(value)
+                  )}
                 </span>
                 <span className="stats-widget__label">{label}</span>
               </>
