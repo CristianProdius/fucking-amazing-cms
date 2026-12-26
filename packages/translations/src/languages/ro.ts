@@ -134,7 +134,7 @@ export const roTranslations: DefaultTranslationsObject = {
     widgetCollectionRequired: 'Colecția este obligatorie.',
     widgetConfigurationError: 'Eroare de configurare a widgetului',
     widgetCounterDaysLabel: 'Doar ultimele … zile',
-    widgetCounterLinkLabel: 'Legați numărul de listă',
+    widgetCounterLinkLabel: 'Numărul deschide lista',
     widgetCounterLocaleLabel: 'Limbă',
     widgetCountersLabel: 'Contoare',
     widgetDrafts: 'Ciorne de publicat',
@@ -146,7 +146,7 @@ export const roTranslations: DefaultTranslationsObject = {
     widgetInvalidSortField: 'Câmpul de sortare "{{field}}" nu există în colecția "{{collection}}".',
     widgetLimitLabel: 'Limită',
     widgetNeedsAttention: 'Necesită atenție',
-    widgetNoActions: 'Nimic de început aici',
+    widgetNoActions: 'Nicio acțiune disponibilă',
     widgetNoCounters: 'Niciun contor de afișat',
     widgetNonSortableSortField:
       'Câmpul de sortare "{{field}}" nu poate fi sortat în colecția "{{collection}}".',

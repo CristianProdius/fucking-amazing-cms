@@ -68,7 +68,8 @@
     height: 24px;
     padding-inline: var(--spacer-1);
     border-radius: var(--radius-full);
-    background: var(--color-bg-brand);
+    /* The pressed shade: white small text on the plain brand colour is below 4.5:1 upstream. */
+    background: var(--color-bg-brand-pressed);
     color: var(--color-text-onbrand);
     font-size: var(--text-body-small-font-size);
     font-weight: 600;
@@ -146,7 +147,7 @@
 
   /* The scrolling list clips anything outside its box, so the ring goes inside the row. */
   .widget-card--scroll .widget-card__row-link:focus-visible {
-    outline-offset: calc(var(--stroke-width-small) * -1);
+    outline-offset: var(--accessibility-outline-inset);
   }
 
   .widget-card__row-main,
@@ -211,17 +212,20 @@
 
   .widget-chip--success {
     background: var(--color-bg-success-tertiary);
-    color: var(--color-text-success);
+    /* Small text: the tinted background carries the meaning, the body colour keeps 4.5:1. */
+    color: var(--color-text);
   }
 
   .widget-chip--warning {
     background: var(--color-bg-warning-tertiary);
-    color: var(--color-text-warning);
+    /* Small text: the tinted background carries the meaning, the body colour keeps 4.5:1. */
+    color: var(--color-text);
   }
 
   .widget-chip--danger {
     background: var(--color-bg-danger-tertiary);
-    color: var(--color-text-danger);
+    /* Small text: the tinted background carries the meaning, the body colour keeps 4.5:1. */
+    color: var(--color-text);
   }
 
   .widget-card__section {

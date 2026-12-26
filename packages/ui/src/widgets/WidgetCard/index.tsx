@@ -79,8 +79,8 @@ export function WidgetChips({ chips }: { chips: WidgetChip[] }) {
   }
   return (
     <span className="widget-chips">
-      {chips.map((chip) => (
-        <span className={chipClassName(chip.tone)} key={chip.label}>
+      {chips.map((chip, index) => (
+        <span className={chipClassName(chip.tone)} key={`${index}-${chip.label}`}>
           {chip.label}
         </span>
       ))}

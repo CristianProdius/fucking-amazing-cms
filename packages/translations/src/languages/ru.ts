@@ -137,7 +137,7 @@ export const ruTranslations: DefaultTranslationsObject = {
     widgetCounterLocaleLabel: 'Язык',
     widgetCountersLabel: 'Счётчики',
     widgetDrafts: 'Черновики для публикации',
-    widgetDraftsIncludeGlobals: 'Включая глобальные элементы',
+    widgetDraftsIncludeGlobals: 'Включать глобальные элементы',
     widgetDropFilesToUpload: 'Перетащите файл',
     widgetInvalidCollection: 'Коллекция "{{collection}}" не существует.',
     widgetInvalidFilterField:
@@ -146,7 +146,7 @@ export const ruTranslations: DefaultTranslationsObject = {
       'Поле сортировки "{{field}}" не существует в коллекции "{{collection}}".',
     widgetLimitLabel: 'Ограничение',
     widgetNeedsAttention: 'Требует внимания',
-    widgetNoActions: 'Здесь нечего начинать',
+    widgetNoActions: 'Нет доступных действий',
     widgetNoCounters: 'Нет счётчиков для показа',
     widgetNonSortableSortField:
       'Поле сортировки "{{field}}" не может быть отсортировано в коллекции "{{collection}}".',
@@ -171,7 +171,7 @@ export const ruTranslations: DefaultTranslationsObject = {
     widgetSelectSortField: 'Выберите поле для сортировки',
     widgetSortDirectionLabel: 'Направление сортировки',
     widgetSortFieldLabel: 'Сортировать поле',
-    widgetStats: 'Коротко о сайте',
+    widgetStats: 'Краткая сводка',
     widgetTitleFallback: 'Запрос к Collection',
     widgetTitleLabel: 'Заголовок',
     widgetUploadDropzoneDescription:

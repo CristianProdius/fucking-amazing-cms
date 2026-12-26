@@ -91,7 +91,7 @@ const strings = {
   },
   'dashboard:widgetCounterLinkLabel': {
     en: 'Link the number to the list',
-    ro: 'Legați numărul de listă',
+    ro: 'Numărul deschide lista',
     ru: 'Связать число со списком',
   },
   'dashboard:widgetCounterLocaleLabel': {
@@ -112,7 +112,7 @@ const strings = {
   'dashboard:widgetDraftsIncludeGlobals': {
     en: 'Include globals',
     ro: 'Includeți elementele globale',
-    ru: 'Включая глобальные элементы',
+    ru: 'Включать глобальные элементы',
   },
   'dashboard:widgetNeedsAttention': {
     en: 'Needs attention',
@@ -121,8 +121,8 @@ const strings = {
   },
   'dashboard:widgetNoActions': {
     en: 'Nothing to start here',
-    ro: 'Nimic de început aici',
-    ru: 'Здесь нечего начинать',
+    ro: 'Nicio acțiune disponibilă',
+    ru: 'Нет доступных действий',
   },
   'dashboard:widgetNoCounters': {
     en: 'No counters to show',
@@ -147,7 +147,7 @@ const strings = {
   'dashboard:widgetStats': {
     en: 'At a glance',
     ro: 'Dintr-o privire',
-    ru: 'Коротко о сайте',
+    ru: 'Краткая сводка',
   },
 }
 
