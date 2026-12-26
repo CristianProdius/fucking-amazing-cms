@@ -44,7 +44,7 @@ import {
 } from '../uploads/endpoints/uploadInstructions.js'
 import { getUploadSessionsCollection } from '../uploads/sessions/collection.js'
 import { flattenAllFields, flattenBlock } from '../utilities/flattenAllFields.js'
-import { hasScheduledPublishEnabled } from '../utilities/getVersionsConfig.js'
+import { hasDraftsEnabled, hasScheduledPublishEnabled } from '../utilities/getVersionsConfig.js'
 import { validateTimezones } from '../utilities/validateTimezones.js'
 import { getSchedulePublishTask } from '../versions/schedule/job.js'
 import { assertValidSidebarTabs } from './assertValidSidebarTabs.js'
@@ -417,6 +417,56 @@ const addDefaultDashboardWidgets = ({
     label: ({ t }) => t('dashboard:widgetQuickActions'),
     minWidth: 'small',
   })
+
+  const draftCollections = (config.collections ?? []).filter(
+    (collection) => collection.admin?.hidden !== true && hasDraftsEnabled(collection),
+  )
+
+  dashboard.widgets.push({
+    slug: 'drafts',
+    Component: '@payloadcms/ui/rsc#DraftsWidget',
+    fields: sanitizeFields({
+      config: config as unknown as Config,
+      existingFieldNames: new Set(),
+      fields: [
+        // A select without options would generate an invalid type.
+        ...(draftCollections.length > 0
+          ? [
+              {
+                name: 'collections',
+                type: 'select',
+                hasMany: true,
+                label: ({ t }) => t('general:collections'),
+                options: draftCollections.map((collection) => ({
+                  label: collection.labels?.plural || collection.slug,
+                  value: collection.slug,
+                })),
+              } satisfies Field,
+            ]
+          : []),
+        {
+          name: 'includeGlobals',
+          type: 'checkbox',
+          defaultValue: true,
+          label: ({ t }) => t('dashboard:widgetDraftsIncludeGlobals'),
+        },
+        {
+          name: 'limit',
+          type: 'number',
+          defaultValue: 5,
+          label: ({ t }) => t('dashboard:widgetLimitLabel'),
+          max: 25,
+          min: 1,
+        },
+      ],
+      parentIsLocalized: false,
+      richTextSanitizers,
+      validRelationships,
+    }),
+    label: ({ t }) => t('dashboard:widgetDrafts'),
+    minWidth: 'small',
+  })
+
   if (uploadCollections.length > 0) {
     dashboard.widgets.push({
       slug: 'upload-dropzone',
