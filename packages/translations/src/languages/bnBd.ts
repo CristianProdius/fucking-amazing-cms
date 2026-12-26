@@ -149,6 +149,7 @@ export const bnBdTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Collection "{{collection}}"-এ "{{field}}" fieldটি সাজানো (sortable) নয়।',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{totalPages}} এর মধ্যে {{currentPage}}',
     widgetPagination: 'নথির পৃষ্ঠাবিন্যাস',
     widgetPinned: 'পিন করা',

@@ -150,6 +150,7 @@ export const ltTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Rūšiavimo laukas "{{field}}" negali būti rūšiuojamas kolekcijoje "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} iš {{totalPages}}',
     widgetPagination: 'Dokumentų puslapiavimas',
     widgetPinned: 'Prisegta',

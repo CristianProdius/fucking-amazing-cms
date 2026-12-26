@@ -149,6 +149,7 @@ export const nbTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Sorteringsfeltet "{{field}}" kan ikke sorteres i Collection "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} av {{totalPages}}',
     widgetPagination: 'Sideinndeling av dokumenter',
     widgetPinned: 'Festet',

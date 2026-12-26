@@ -151,6 +151,7 @@ export const frTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Le champ de tri "{{field}}" n\'est pas triable dans la Collection "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} sur {{totalPages}}',
     widgetPagination: 'Pagination des documents',
     widgetPinned: 'Épinglé',

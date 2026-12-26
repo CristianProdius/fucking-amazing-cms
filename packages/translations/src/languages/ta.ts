@@ -148,6 +148,7 @@ export const taTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'வரிசைப்படுத்தும் களம் "{{field}}" என்பது தொகுப்பு "{{collection}}" இல் வரிசைப்படுத்த முடியாததாகும்.',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{totalPages}} இல் {{currentPage}}',
     widgetPagination: 'ஆவணப் பக்க வழிசெலுத்தல்',
     widgetPinned: 'பின் செய்யப்பட்டவை',

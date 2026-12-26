@@ -146,6 +146,7 @@ export const faTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'فیلد مرتب‌سازی "{{field}}" در Collection "{{collection}}" قابل مرتب‌سازی نیست.',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} از {{totalPages}}',
     widgetPagination: 'صفحه‌بندی اسناد',
     widgetPinned: 'سنجاق شده',

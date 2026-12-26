@@ -149,6 +149,7 @@ export const rsTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Polje sortiranja "{{field}}" nije moguće sortirati u kolekciji "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} од {{totalPages}}',
     widgetPagination: 'Пагинација докумената',
     widgetPinned: 'Закачено',

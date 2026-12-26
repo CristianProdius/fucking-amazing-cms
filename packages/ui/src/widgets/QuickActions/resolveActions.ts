@@ -30,6 +30,9 @@ type Permissions = {
   globals?: Record<string, { read?: unknown } | undefined>
 }
 
+/** Web, mail and phone addresses, and paths on this site. Anything else, such as `javascript:`, is dropped. */
+const allowedURL = /^(?:https?:|mailto:|tel:|\/)/i
+
 export function resolveActions({
   adminRoute,
   collections,
@@ -113,15 +116,16 @@ export function resolveActions({
         ]
       }
       case 'url': {
-        if (!action.url) {
+        const url = action.url?.trim()
+        if (!url || !allowedURL.test(url)) {
           return []
         }
         return [
           {
             description: action.description,
-            href: action.url,
+            href: url,
             kind: 'url',
-            label: own ?? { label: action.url },
+            label: own ?? { label: url },
           },
         ]
       }

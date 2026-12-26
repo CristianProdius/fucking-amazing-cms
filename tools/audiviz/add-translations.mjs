@@ -134,6 +134,11 @@ const strings = {
     ro: 'Nimic de publicat',
     ru: 'Нечего публиковать',
   },
+  'dashboard:widgetOpensInNewTab': {
+    en: 'Opens in a new tab',
+    ro: 'Se deschide într-o filă nouă',
+    ru: 'Откроется в новой вкладке',
+  },
   'dashboard:widgetQuickActions': {
     en: 'Quick actions',
     ro: 'Acțiuni rapide',

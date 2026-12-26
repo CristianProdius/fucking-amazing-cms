@@ -146,6 +146,7 @@ export const csTranslations: DefaultTranslationsObject = {
     widgetNoCounters: 'No counters to show',
     widgetNonSortableSortField: 'Pole "{{field}}" nelze řadit v kolekci "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} z {{totalPages}}',
     widgetPagination: 'Stránkování dokumentů',
     widgetPinned: 'Připnuté',

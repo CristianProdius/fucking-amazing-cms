@@ -148,6 +148,7 @@ export const svTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Sorteringsfältet "{{field}}" kan inte sorteras i Collection "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} av {{totalPages}}',
     widgetPagination: 'Sidindelning av dokument',
     widgetPinned: 'Fästa',

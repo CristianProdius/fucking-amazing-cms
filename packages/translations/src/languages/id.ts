@@ -149,6 +149,7 @@ export const idTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Field pengurutan "{{field}}" tidak dapat diurutkan pada Collection "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} dari {{totalPages}}',
     widgetPagination: 'Paginasi dokumen',
     widgetPinned: 'Disematkan',

@@ -141,6 +141,7 @@ export const zhTranslations: DefaultTranslationsObject = {
     widgetNoCounters: 'No counters to show',
     widgetNonSortableSortField: '集合“{{collection}}”中的排序字段“{{field}}”不可排序。',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '第 {{currentPage}} 页，共 {{totalPages}} 页',
     widgetPagination: '文档分页',
     widgetPinned: '已固定',

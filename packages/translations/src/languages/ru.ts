@@ -151,6 +151,7 @@ export const ruTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Поле сортировки "{{field}}" не может быть отсортировано в коллекции "{{collection}}".',
     widgetNothingToPublish: 'Нечего публиковать',
+    widgetOpensInNewTab: 'Откроется в новой вкладке',
     widgetPageCount: '{{currentPage}} из {{totalPages}}',
     widgetPagination: 'Пагинация документов',
     widgetPinned: 'Закреплено',

@@ -149,6 +149,7 @@ export const bgTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Полето за сортиране "{{field}}" не може да бъде сортирано в Collection "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} от {{totalPages}}',
     widgetPagination: 'Странициране на документи',
     widgetPinned: 'Закачени',

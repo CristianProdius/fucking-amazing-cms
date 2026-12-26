@@ -149,6 +149,7 @@ export const enTranslations = {
     widgetNonSortableSortField:
       'Sort field "{{field}}" is not sortable on collection "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} of {{totalPages}}',
     widgetPagination: 'Document pagination',
     widgetPinned: 'Pinned',

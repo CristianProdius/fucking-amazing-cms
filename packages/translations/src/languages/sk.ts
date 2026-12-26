@@ -148,6 +148,7 @@ export const skTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Triediace pole "{{field}}" nie je možné triediť v kolekcii "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} z {{totalPages}}',
     widgetPagination: 'Stránkovanie dokumentov',
     widgetPinned: 'Pripnuté',

@@ -152,6 +152,7 @@ export const huTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'A(z) "{{field}}" mező nem rendezhető a(z) "{{collection}}" Collection-ben.',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} / {{totalPages}}',
     widgetPagination: 'Dokumentumok lapozása',
     widgetPinned: 'Rögzítve',

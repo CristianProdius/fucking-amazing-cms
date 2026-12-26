@@ -150,6 +150,7 @@ export const caTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'El camp d’ordenació "{{field}}" no es pot ordenar a la col·lecció "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} de {{totalPages}}',
     widgetPagination: 'Paginació de documents',
     widgetPinned: 'Fixat',

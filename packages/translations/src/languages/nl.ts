@@ -149,6 +149,7 @@ export const nlTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Sorteerveld "{{field}}" kan niet worden gesorteerd in collectie "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} van {{totalPages}}',
     widgetPagination: 'Documentpaginering',
     widgetPinned: 'Vastgemaakt',

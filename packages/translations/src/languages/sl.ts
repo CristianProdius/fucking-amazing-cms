@@ -147,6 +147,7 @@ export const slTranslations: DefaultTranslationsObject = {
     widgetNonSortableSortField:
       'Polje za razvrščanje "{{field}}" ni mogoče razvrstiti v zbirki "{{collection}}".',
     widgetNothingToPublish: 'Nothing to publish',
+    widgetOpensInNewTab: 'Opens in a new tab',
     widgetPageCount: '{{currentPage}} od {{totalPages}}',
     widgetPagination: 'Ostranjevanje dokumentov',
     widgetPinned: 'Pripeto',
