@@ -8,6 +8,7 @@ export type TelemetryWidgetType =
   | 'collections'
   | 'custom'
   | 'stats'
+  | 'quick-actions'
   | 'upload-dropzone'
   | 'welcome'
 
@@ -30,6 +31,7 @@ const SYSTEM_WIDGET_TYPES = new Map<string, TelemetryWidgetType>([
   ['@payloadcms/ui/rsc#CollectionCards', 'collections'],
   ['@payloadcms/ui/rsc#CollectionQueryWidget', 'collection-query'],
   ['@payloadcms/ui/rsc#StatsWidget', 'stats'],
+  ['@payloadcms/ui/rsc#QuickActionsWidget', 'quick-actions'],
   ['@payloadcms/ui/rsc#UploadDropzoneWidget', 'upload-dropzone'],
   ['@payloadcms/ui/rsc#WelcomeWidget', 'welcome'],
 ])

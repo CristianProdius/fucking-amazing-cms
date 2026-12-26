@@ -339,6 +339,84 @@ const addDefaultDashboardWidgets = ({
     label: ({ t }) => t('dashboard:widgetStats'),
     minWidth: 'small',
   })
+  const entityOptions = (config.collections ?? [])
+    .filter((collection) => collection.admin?.hidden !== true)
+    .map((collection) => ({
+      label: collection.labels?.plural || collection.slug,
+      value: collection.slug,
+    }))
+  const globalOptions = (config.globals ?? [])
+    .filter((global) => global.admin?.hidden !== true)
+    .map((global) => ({ label: global.label || global.slug, value: global.slug }))
+
+  dashboard.widgets.push({
+    slug: 'quick-actions',
+    Component: '@payloadcms/ui/rsc#QuickActionsWidget',
+    fields: sanitizeFields({
+      config: config as unknown as Config,
+      existingFieldNames: new Set(),
+      fields: [
+        {
+          name: 'actions',
+          type: 'array',
+          fields: [
+            {
+              name: 'kind',
+              type: 'select',
+              defaultValue: 'create',
+              label: ({ t }) => t('dashboard:widgetActionKindLabel'),
+              options: [
+                { label: ({ t }) => t('dashboard:widgetActionKindCreate'), value: 'create' },
+                { label: ({ t }) => t('dashboard:widgetActionKindList'), value: 'list' },
+                { label: ({ t }) => t('dashboard:widgetActionKindGlobal'), value: 'global' },
+                { label: ({ t }) => t('dashboard:widgetActionKindUrl'), value: 'url' },
+              ],
+              required: true,
+            },
+            {
+              name: 'collection',
+              type: 'select',
+              admin: {
+                condition: (_, siblingData) =>
+                  siblingData?.kind === 'create' || siblingData?.kind === 'list',
+              },
+              label: ({ t }) => t('general:collection'),
+              options: entityOptions,
+            },
+            {
+              name: 'global',
+              type: 'select',
+              admin: { condition: (_, siblingData) => siblingData?.kind === 'global' },
+              label: ({ t }) => t('general:globals'),
+              options: globalOptions,
+            },
+            {
+              name: 'url',
+              type: 'text',
+              admin: { condition: (_, siblingData) => siblingData?.kind === 'url' },
+              label: ({ t }) => t('dashboard:widgetActionUrlLabel'),
+            },
+            {
+              name: 'label',
+              type: 'text',
+              label: ({ t }) => t('dashboard:widgetActionLabelLabel'),
+            },
+            {
+              name: 'description',
+              type: 'text',
+              label: ({ t }) => t('dashboard:widgetActionDescriptionLabel'),
+            },
+          ],
+          label: ({ t }) => t('dashboard:widgetActionsLabel'),
+        },
+      ],
+      parentIsLocalized: false,
+      richTextSanitizers,
+      validRelationships,
+    }),
+    label: ({ t }) => t('dashboard:widgetQuickActions'),
+    minWidth: 'small',
+  })
   if (uploadCollections.length > 0) {
     dashboard.widgets.push({
       slug: 'upload-dropzone',
