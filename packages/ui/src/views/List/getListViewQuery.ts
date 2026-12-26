@@ -16,6 +16,7 @@ import type { RenderListViewArgs } from './index.js'
 
 import { getDocumentPermissions } from '../../utilities/getDocumentPermissions.js'
 import { upsertPreferences } from '../../utilities/upsertPreferences.js'
+import { parseWhereParam } from './parseWhereParam.js'
 
 export async function getListViewQuery({
   initPageResult,
@@ -47,6 +48,8 @@ export async function getListViewQuery({
     query?.queryByGroup && typeof query.queryByGroup === 'string'
       ? JSON.parse(query.queryByGroup)
       : query?.queryByGroup
+
+  query.where = parseWhereParam(query.where)
 
   const collectionPreferences = await upsertPreferences<CollectionPreferences>({
     key: `collection-${collectionSlug}`,

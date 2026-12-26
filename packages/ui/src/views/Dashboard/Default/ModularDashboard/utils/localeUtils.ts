@@ -14,6 +14,22 @@ function getObjectValue(value: unknown): Record<string, unknown> {
     : {}
 }
 
+function getRows(value: unknown): Record<string, unknown>[] {
+  return Array.isArray(value) ? value.map(getObjectValue) : []
+}
+
+/** One array row. Its id is not always among the fields, so it is carried over. */
+function extractRow(
+  row: Record<string, unknown>,
+  locale: string,
+  fields: readonly AnyField[],
+): Record<string, unknown> {
+  return {
+    ...(row.id === undefined ? {} : { id: row.id }),
+    ...extractLocaleData(row, locale, fields),
+  }
+}
+
 /**
  * Extracts locale-specific data from widget data stored in preferences.
  *
@@ -21,7 +37,7 @@ function getObjectValue(value: unknown): Record<string, unknown> {
  * This function flattens them to `{ fieldName: "Hello" }` for the given locale,
  * which is the format the form state builder expects.
  *
- * Recursively handles nested field types (group, row, collapsible, tabs).
+ * Recursively handles nested field types (array, group, row, collapsible, tabs).
  */
 export function extractLocaleData(
   widgetData: Record<string, unknown>,
@@ -59,6 +75,13 @@ export function extractLocaleData(
     const { name } = field
     const value = widgetData[name]
 
+    if (field.type === 'array') {
+      result[name] = Array.isArray(value)
+        ? getRows(value).map((row) => extractRow(row, locale, field.fields))
+        : undefined
+      continue
+    }
+
     if (fieldHasSubFields(field)) {
       result[name] = extractLocaleData(getObjectValue(value), locale, field.fields)
       continue
@@ -86,7 +109,7 @@ export function extractLocaleData(
  * Non-localized fields are stored directly. Localized fields are stored as
  * `{ fieldName: { en: "Hello", de: "Hallo" } }` so each locale's value is preserved independently.
  *
- * Recursively handles nested field types (group, row, collapsible, tabs).
+ * Recursively handles nested field types (array, group, row, collapsible, tabs).
  */
 export function mergeLocaleData(
   existingData: Record<string, unknown>,
@@ -124,6 +147,21 @@ export function mergeLocaleData(
     }
 
     const { name } = field
+
+    if (field.type === 'array') {
+      const existingRows = getRows(result[name])
+
+      // Rows can be reordered or removed in the form, so they are matched by id.
+      result[name] = getRows(formData[name]).map((row) => {
+        const existingRow = existingRows.find(({ id }) => id !== undefined && id === row.id) ?? {}
+
+        return {
+          ...(row.id === undefined ? {} : { id: row.id }),
+          ...mergeLocaleData(existingRow, row, locale, field.fields),
+        }
+      })
+      continue
+    }
 
     if (fieldHasSubFields(field)) {
       result[name] = mergeLocaleData(

@@ -13,7 +13,8 @@ export const QueryPresetsWhereField: React.FC<JSONFieldClientProps> = ({
   field: { label, required },
 }) => {
   const { path, setValue, value } = useField<Where>()
-  const relatedCollectionField = useField({ path: 'relatedCollection' })
+  // The sibling field, also when both are in an array row (`counters.0.where`).
+  const relatedCollectionField = useField({ path: path.replace(/[^.]*$/, 'relatedCollection') })
   const relatedCollection = relatedCollectionField.value as string | undefined
   const { getEntityConfig } = useConfig()
 
