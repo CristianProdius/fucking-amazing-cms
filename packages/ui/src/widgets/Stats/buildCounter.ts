@@ -1,6 +1,6 @@
 import type { Where } from 'payload'
 
-import { formatAdminURL } from 'payload/shared'
+import { formatAdminURL, transformWhereQuery } from 'payload/shared'
 
 export type ConfiguredCounter = {
   days?: number
@@ -10,6 +10,35 @@ export type ConfiguredCounter = {
   /** Named like this because `QueryPresetsWhereField` reads the collection from this sibling. */
   relatedCollection?: string
   where?: Where
+}
+
+/** Whether the filter restricts anything. The database ignores empty lists and empty conditions. */
+const hasConditions = (where: Where): boolean =>
+  Object.entries(where).some(([key, value]) =>
+    (key === 'and' || key === 'or') && Array.isArray(value)
+      ? value.some(hasConditions)
+      : !!value && Object.keys(value).length > 0,
+  )
+
+/** Adds a condition that every result must match, in the shape the list's filter bar can read. */
+function addToEveryGroup(where: Where, condition: Where): Where {
+  if (!where.and && !where.or) {
+    return { and: [where, condition] }
+  }
+
+  // `transformWhereQuery` does not normalise a list with siblings, so the filter stays whole.
+  if (Object.keys(where).length > 1) {
+    return { or: [{ and: [where, condition] }] }
+  }
+
+  const groups = transformWhereQuery(where).or ?? []
+
+  return {
+    // With the condition added, an empty group would match everything the condition does.
+    or: groups
+      .filter(hasConditions)
+      .map((group) => ({ ...group, and: [...(group.and ?? []).filter(hasConditions), condition] })),
+  }
 }
 
 /** The filter of one counter: the configured filter, the last-N-days window, or both. */
@@ -32,7 +61,7 @@ export function buildCounterQuery({
       : undefined
 
   if (where && window) {
-    return { and: [where, window] }
+    return hasConditions(where) ? addToEveryGroup(where, window) : window
   }
 
   return where ?? window
