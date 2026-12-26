@@ -12,10 +12,10 @@ import { ContactMessages } from './collections/ContactMessages.js'
 import { Documents } from './collections/Documents.js'
 import { Folders } from './collections/Folders.js'
 import { Media, mediaSlug } from './collections/Media.js'
-import { News } from './collections/News.js'
-import { Pages } from './collections/Pages.js'
+import { News, newsSlug } from './collections/News.js'
+import { Pages, pagesSlug } from './collections/Pages.js'
 import { Users, usersSlug } from './collections/Users.js'
-import { SiteShell } from './globals/SiteShell.js'
+import { SiteShell, siteShellSlug } from './globals/SiteShell.js'
 import { seed } from './seed.js'
 
 const filename = fileURLToPath(import.meta.url)
@@ -33,8 +33,45 @@ export default buildConfigWithDefaults({
         prefillOnly: true,
       },
       dashboard: {
-        defaultLayout: [{ widgetSlug: 'drafts', width: 'medium' }],
-        widgets: [{ slug: 'drafts', Component: '/components/DraftsWidget.js#DraftsWidget' }],
+        defaultLayout: [
+          { widgetSlug: 'welcome', width: 'full' },
+          {
+            data: {
+              actions: [
+                { collection: newsSlug, kind: 'create' },
+                { collection: pagesSlug, kind: 'list' },
+                { global: siteShellSlug, kind: 'global' },
+              ],
+            },
+            widgetSlug: 'quick-actions',
+            width: 'full',
+          },
+          {
+            data: {
+              counters: [
+                {
+                  label: 'Pages',
+                  relatedCollection: pagesSlug,
+                  where: { _status: { equals: 'published' } },
+                },
+                { days: 30, relatedCollection: newsSlug },
+              ],
+            },
+            widgetSlug: 'stats',
+            width: 'full',
+          },
+          { widgetSlug: 'drafts', width: 'medium' },
+          { widgetSlug: 'activity', width: 'medium' },
+          { widgetSlug: 'new-messages', width: 'medium' },
+        ],
+        // A widget of our own next to the built-in ones. Its slug must not repeat a built-in slug.
+        widgets: [
+          {
+            slug: 'new-messages',
+            Component: '/components/NewMessagesWidget.js#NewMessagesWidget',
+            label: { en: 'New messages', ro: 'Mesaje noi' },
+          },
+        ],
       },
       importMap: {
         baseDir: path.resolve(dirname),

@@ -23,8 +23,8 @@ test.describe('Config slots the AudiViz app relies on', () => {
   test('should show our own widget on the dashboard', async () => {
     await page.goto(url.admin)
 
-    const widget = page.locator('.card.audiviz-drafts-widget')
-    await expect(widget.getByRole('heading')).toHaveText('Drafts to publish')
+    const widget = page.locator('.card.audiviz-new-messages-widget')
+    await expect(widget.getByRole('heading')).toHaveText('New messages')
     await expect(widget.locator('p')).toHaveText(/^\d+$/)
   })
 

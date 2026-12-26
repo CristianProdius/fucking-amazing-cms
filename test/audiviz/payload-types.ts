@@ -234,11 +234,14 @@ export interface Config {
   };
   locale: 'ro' | 'ru' | 'en';
   widgets: {
-    drafts: DraftsWidget;
+    'new-messages': NewMessagesWidget;
     welcome: WelcomeWidget;
     collections: CollectionsWidget;
     'collection-query': CollectionQueryWidget;
     activity: ActivityWidget;
+    stats: StatsWidget;
+    'quick-actions': QuickActionsWidget;
+    drafts: DraftsWidget;
     'upload-dropzone': UploadDropzoneWidget;
   };
   user: User;
@@ -1111,6 +1114,7 @@ export interface SiteShell {
     relationTo: 'users';
     value: number | User;
   } | null;
+  _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1147,6 +1151,7 @@ export interface SiteShellSelect<T extends boolean = true> {
   footerText?: T;
   createdBy?: T;
   updatedBy?: T;
+  _status?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1163,9 +1168,9 @@ export interface PayloadJobsStatsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "drafts_widget".
+ * via the `definition` "new-messages_widget".
  */
-export interface DraftsWidget {
+export interface NewMessagesWidget {
   data?: {
     [k: string]: unknown;
   };
@@ -1222,6 +1227,66 @@ export interface ActivityWidget {
   data?: {
     excludedCollections?:
       ('pages' | 'news' | 'media' | 'documents' | 'contact-messages' | 'users' | 'folders')[] | null;
+  };
+  width: 'small' | 'medium' | 'large' | 'x-large' | 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "stats_widget".
+ */
+export interface StatsWidget {
+  data?: {
+    counters?:
+      | {
+          relatedCollection: 'pages' | 'news' | 'media' | 'documents' | 'contact-messages' | 'users' | 'folders';
+          label?: string | null;
+          where?:
+            | {
+                [k: string]: unknown;
+              }
+            | unknown[]
+            | string
+            | number
+            | boolean
+            | null;
+          days?: number | null;
+          locale?: ('ro' | 'ru' | 'en') | null;
+          link?: boolean | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  width: 'small' | 'medium' | 'large' | 'x-large' | 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "quick-actions_widget".
+ */
+export interface QuickActionsWidget {
+  data?: {
+    actions?:
+      | {
+          kind: 'create' | 'list' | 'global' | 'url';
+          collection?: ('pages' | 'news' | 'media' | 'documents' | 'contact-messages' | 'users' | 'folders') | null;
+          global?: 'site-shell' | null;
+          url?: string | null;
+          label?: string | null;
+          description?: string | null;
+          id?: string | null;
+        }[]
+      | null;
+  };
+  width: 'small' | 'medium' | 'large' | 'x-large' | 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "drafts_widget".
+ */
+export interface DraftsWidget {
+  data?: {
+    collections?: ('pages' | 'news')[] | null;
+    includeGlobals?: boolean | null;
+    limit?: number | null;
   };
   width: 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }
