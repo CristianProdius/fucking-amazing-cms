@@ -59,4 +59,31 @@ describe('resolveActions', () => {
     })
     expect(actions).toEqual([])
   })
+
+  it('keeps web, mail, phone and site addresses and drops every other kind', () => {
+    const hrefs = (urls: string[]) =>
+      resolveActions({
+        ...args,
+        configured: urls.map((url) => ({ kind: 'url' as const, url })),
+      }).map((action) => action.href)
+
+    const allowed = [
+      'https://example.org',
+      'HTTP://example.org',
+      'mailto:office@example.org',
+      'tel:+37322000000',
+      '/ro/news',
+    ]
+    expect(hrefs(allowed)).toEqual(allowed)
+    expect(hrefs([' https://example.org '])).toEqual(['https://example.org'])
+    expect(
+      hrefs([
+        'javascript:alert(1)',
+        ' JavaScript:alert(1)',
+        'java\nscript:alert(1)',
+        'data:text/html,x',
+        'example.org',
+      ]),
+    ).toEqual([])
+  })
 })
