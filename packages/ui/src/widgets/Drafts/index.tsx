@@ -93,6 +93,7 @@ async function loadCollection({
   ])
 
   const label = getTranslation(config.labels.plural, i18n)
+  const numberFormat = new Intl.NumberFormat(i18n.language)
   const counts: { locale?: string; total: number }[] = localized
     ? locales.map((locale, index) => ({ locale, total: perLocale[index].totalDocs }))
     : [{ total: page.totalDocs }]
@@ -124,7 +125,7 @@ async function loadCollection({
           adminRoute,
           path: `/collections/${slug}${draftListQuery(locale)}`,
         }),
-        label: `${label}: ${total}`,
+        label: `${label}: ${numberFormat.format(total)}`,
       })),
     total: page.totalDocs,
   }
@@ -267,6 +268,7 @@ export async function DraftsWidget({
     <WidgetCard
       className="drafts-widget"
       count={total}
+      countLabel={new Intl.NumberFormat(i18n.language).format(total)}
       eyebrow={total > 0 ? i18n.t('dashboard:widgetNeedsAttention') : undefined}
       title={title}
     >

@@ -32,6 +32,7 @@ export function WidgetCard({
   children,
   className,
   count,
+  countLabel,
   eyebrow,
   scroll = false,
   title,
@@ -42,6 +43,8 @@ export function WidgetCard({
   className?: string
   /** A badge next to the title. Hidden when 0 or undefined. */
   count?: number
+  /** The badge text, such as the count formatted for the reader's language. Defaults to `count`. */
+  countLabel?: string
   /** A small line above the title, such as "Needs attention". */
   eyebrow?: React.ReactNode
   /** `true` keeps a five-row viewport with a scrollbar; `false` lets the card grow. */
@@ -59,7 +62,7 @@ export function WidgetCard({
           {eyebrow ? <p className="widget-card__eyebrow">{eyebrow}</p> : null}
           <h3 className="widget-card__title">
             {title}
-            {count ? <span className="widget-card__count">{count}</span> : null}
+            {count ? <span className="widget-card__count">{countLabel ?? count}</span> : null}
           </h3>
         </div>
         {action ? (
