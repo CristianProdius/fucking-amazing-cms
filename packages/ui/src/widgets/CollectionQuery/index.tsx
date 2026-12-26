@@ -134,7 +134,7 @@ export async function CollectionQueryWidget({
   })
 
   return (
-    <WidgetCard className="collection-query-widget" title={title}>
+    <WidgetCard className="collection-query-widget" scroll title={title}>
       <WidgetList emptyMessage={i18n.t('general:noResultsFound')} items={items} />
     </WidgetCard>
   )
@@ -150,7 +150,11 @@ function CollectionQueryError({
   title: string
 }) {
   return (
-    <WidgetCard className="collection-query-widget collection-query-widget--error" title={title}>
+    <WidgetCard
+      className="collection-query-widget collection-query-widget--error"
+      scroll
+      title={title}
+    >
       <div className="collection-query-widget__error">
         <p className="collection-query-widget__error-title">
           {i18n.t('dashboard:widgetConfigurationError')}
