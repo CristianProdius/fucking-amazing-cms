@@ -38,5 +38,5 @@ export const SiteShell: GlobalConfig = {
     },
   ],
   label: { en: 'Header & footer', ro: 'Antet și subsol' },
-  versions: false,
+  versions: { drafts: true },
 }
