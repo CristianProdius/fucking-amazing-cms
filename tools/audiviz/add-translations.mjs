@@ -2,8 +2,8 @@
 //
 //   node tools/audiviz/add-translations.mjs
 //
-// Romanian gets its own text. The other languages get the English text, because the types require
-// every key in every file and this fork ships the admin in Romanian and English only.
+// Romanian gets its own text, and so does Russian where a string has one. The other languages get the
+// English text, because the types require every key in every file.
 // Existing keys are left alone, so it is safe to run again, for example after an upstream merge.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import path from 'node:path'
@@ -29,6 +29,126 @@ const strings = {
     ro: 'Incomplet {{filled}}/{{required}}',
   },
   'localization:stateMissing': { en: 'Missing', ro: 'Lipsește' },
+  'dashboard:widgetActionCreate': {
+    en: 'Create {{label}}',
+    ro: 'Creați {{label}}',
+    ru: 'Создать {{label}}',
+  },
+  'dashboard:widgetActionDescriptionLabel': {
+    en: 'Description',
+    ro: 'Descriere',
+    ru: 'Описание',
+  },
+  'dashboard:widgetActionKindCreate': {
+    en: 'Create a document',
+    ro: 'Creați un document',
+    ru: 'Создать документ',
+  },
+  'dashboard:widgetActionKindGlobal': {
+    en: 'Open a global',
+    ro: 'Deschideți un element global',
+    ru: 'Открыть глобальный элемент',
+  },
+  'dashboard:widgetActionKindLabel': {
+    en: 'Action',
+    ro: 'Acțiune',
+    ru: 'Действие',
+  },
+  'dashboard:widgetActionKindList': {
+    en: 'Open a list',
+    ro: 'Deschideți o listă',
+    ru: 'Открыть список',
+  },
+  'dashboard:widgetActionKindUrl': {
+    en: 'Open an address',
+    ro: 'Deschideți o adresă',
+    ru: 'Открыть адрес',
+  },
+  'dashboard:widgetActionLabelLabel': {
+    en: 'Label',
+    ro: 'Etichetă',
+    ru: 'Название',
+  },
+  'dashboard:widgetActionsLabel': {
+    en: 'Actions',
+    ro: 'Acțiuni',
+    ru: 'Действия',
+  },
+  'dashboard:widgetActionUrlLabel': {
+    en: 'Address',
+    ro: 'Adresă',
+    ru: 'Адрес',
+  },
+  'dashboard:widgetByCollection': {
+    en: 'By collection',
+    ro: 'Pe colecții',
+    ru: 'По коллекциям',
+  },
+  'dashboard:widgetCounterDaysLabel': {
+    en: 'Only the last … days',
+    ro: 'Doar ultimele … zile',
+    ru: 'Только последние … дней',
+  },
+  'dashboard:widgetCounterLinkLabel': {
+    en: 'Link the number to the list',
+    ro: 'Legați numărul de listă',
+    ru: 'Связать число со списком',
+  },
+  'dashboard:widgetCounterLocaleLabel': {
+    en: 'Language',
+    ro: 'Limbă',
+    ru: 'Язык',
+  },
+  'dashboard:widgetCountersLabel': {
+    en: 'Counters',
+    ro: 'Contoare',
+    ru: 'Счётчики',
+  },
+  'dashboard:widgetDrafts': {
+    en: 'Drafts to publish',
+    ro: 'Ciorne de publicat',
+    ru: 'Черновики для публикации',
+  },
+  'dashboard:widgetDraftsIncludeGlobals': {
+    en: 'Include globals',
+    ro: 'Includeți elementele globale',
+    ru: 'Включая глобальные элементы',
+  },
+  'dashboard:widgetNeedsAttention': {
+    en: 'Needs attention',
+    ro: 'Necesită atenție',
+    ru: 'Требует внимания',
+  },
+  'dashboard:widgetNoActions': {
+    en: 'Nothing to start here',
+    ro: 'Nimic de început aici',
+    ru: 'Здесь нечего начинать',
+  },
+  'dashboard:widgetNoCounters': {
+    en: 'No counters to show',
+    ro: 'Niciun contor de afișat',
+    ru: 'Нет счётчиков для показа',
+  },
+  'dashboard:widgetNothingToPublish': {
+    en: 'Nothing to publish',
+    ro: 'Nimic de publicat',
+    ru: 'Нечего публиковать',
+  },
+  'dashboard:widgetQuickActions': {
+    en: 'Quick actions',
+    ro: 'Acțiuni rapide',
+    ru: 'Быстрые действия',
+  },
+  'dashboard:widgetSeeAll': {
+    en: 'See all',
+    ro: 'Afișați toate',
+    ru: 'Показать все',
+  },
+  'dashboard:widgetStats': {
+    en: 'At a glance',
+    ro: 'Dintr-o privire',
+    ru: 'Коротко о сайте',
+  },
 }
 
 const compare = (a, b) => a.localeCompare(b, 'en', { sensitivity: 'base' })
@@ -62,7 +182,8 @@ for (const file of readdirSync(languages).filter((name) => /^[a-z]+\.ts$/i.test(
   let content = readFileSync(target, 'utf8')
   for (const [id, text] of Object.entries(strings)) {
     const [group, key] = id.split(':')
-    content = addKey({ content, file, group, key, value: file === 'ro.ts' ? text.ro : text.en })
+    const value = text[path.basename(file, '.ts')] ?? text.en
+    content = addKey({ content, file, group, key, value })
   }
   writeFileSync(target, content)
 }
